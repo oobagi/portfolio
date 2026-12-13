@@ -7,7 +7,7 @@ export function generateRSSFeed(): string {
   const posts = getAllPosts();
 
   const feed = new RSS({
-    title: "Jaden Watson's Blog",
+    title: "Thoughts | Jaden Watson",
     description: "Thoughts on development, AI, and the tools I'm building.",
     feed_url: `${SITE_URL}/feed.xml`,
     site_url: SITE_URL,

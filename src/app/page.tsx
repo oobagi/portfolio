@@ -1,42 +1,93 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ProjectLink } from "@/components/project-link";
+import { featuredProjects } from "@/lib/projects";
+
+const title = "Jaden Watson | Developer Portfolio";
+const description =
+  "CS senior at CSU Chico. I build web, mobile, and desktop apps, including Night Owl, Callie AI, and Yap.";
 
 export const metadata: Metadata = {
-  title: "Jaden Watson — Developer Portfolio",
-  description:
-    "CS Senior at CSU Chico. Fullstack developer working on AI agents across web, mobile, and native macOS.",
+  title: { absolute: title },
+  description,
   openGraph: {
-    title: "Jaden Watson — Developer Portfolio",
-    description:
-      "CS Senior at CSU Chico. Fullstack developer working on AI agents across web, mobile, and native macOS.",
+    title,
+    description,
     url: "/",
   },
 };
+
+function Project({ id }: { id: keyof typeof featuredProjects }) {
+  const project = featuredProjects[id];
+  const { name, url, image } = project;
+  // Only the library name is long enough to need a line break on phones.
+  const label = id === "cottonwood" ? name.split(" ")[0] : name;
+  return (
+    <ProjectLink
+      href={url}
+      image={image}
+      className="tagline-link"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span className="tagline-nowrap">
+        {"icon" in project && (
+          <Image
+            src={project.icon}
+            alt=""
+            width={28}
+            height={28}
+            className={
+              id === "cottonwood" ? "project-icon tree-icon" : "project-icon"
+            }
+          />
+        )}
+        {label}
+      </span>
+      {name.slice(label.length)}
+    </ProjectLink>
+  );
+}
 
 export default function Home() {
   return (
     <div className="tagline">
       <p>
-        CS Senior at{" "}
+        CS senior at{" "}
         <span className="tagline-nowrap">
-          <Image src="/csu-chico-emblem.webp" alt="California State University, Chico" width={132} height={132} className="tagline-emblem" />{" "}CSU Chico.
+          <Image
+            src="/csu-chico-emblem.webp"
+            alt="California State University, Chico"
+            width={132}
+            height={132}
+            className="tagline-emblem"
+          />{" "}
+          CSU Chico.
         </span>{" "}
         <span className="text-muted">
-          Fullstack developer working on AI agents across web, mobile,
-          and native macOS. Mostly TypeScript, Python, and Swift.
+          I build web, mobile, and desktop apps, mostly in TypeScript, Python,
+          and Swift.
         </span>
       </p>
       <p className="text-muted">
-        Right now I&apos;m building <a href="https://callnightowl.com" target="_blank" rel="noopener noreferrer" className="tagline-link">Night Owl</a>, an AI agency for local
-        service businesses: voice agents that answer the phone and book
-        jobs, lead generation, and custom automations. Before that,{" "}
-        <a href="https://github.com/oobagi/yap" target="_blank" rel="noopener noreferrer" className="tagline-link">Yap</a>, a macOS dictation tool, and a handful of CLI tools I
-        still use every day.
+        I started <Project id="night-owl" />, where I build AI receptionists
+        that answer calls and book jobs for local businesses. I also rebuilt the{" "}
+        <Project id="cottonwood" /> website so staff can post news and events
+        just by asking ChatGPT.
       </p>
       <p className="text-muted">
-        Graduating Fall 2026 and actively looking for software
-        engineering internships. If you&apos;re building something
-        interesting, <a href="mailto:jadenwatsond@gmail.com" className="tagline-link">let&apos;s talk</a>.
+        A classmate and I built <Project id="callie-ai" /> to turn a week of
+        meals into one shopping list and a step-by-step cooking plan. I also
+        made <Project id="yap" />, an open-source dictation app for Mac and
+        Windows.
+      </p>
+      <p className="text-muted">
+        I graduate in December 2026 and I&apos;m looking for a full-time
+        software engineering role. If you&apos;re hiring,{" "}
+        <a href="mailto:jadenwatsond@gmail.com" className="tagline-link">
+          let&apos;s talk
+        </a>
+        .
       </p>
     </div>
   );

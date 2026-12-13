@@ -8,15 +8,9 @@
 
 ## Typography
 
-| Element | Size | Weight | Color | Notes |
-|---------|------|--------|-------|-------|
-| Tagline / bio | 22px | 400 | `--fg` | Flowing prose with inline icons and links |
-| Body text | 17px | 400 | `--fg` | Line-height 1.6 |
-| List item title | 17px | 500 | `--fg` | Project names, post titles |
-| Muted text | 17px | 400 | `--fg-muted` | Descriptions, secondary info |
-| Blog h2 | 17px | 400 | `--fg` | Border-bottom separator |
-| Blog h3 | 17px | 400 | `--fg` | No separator |
-| Inline code | 0.9em | 400 | `--fg` | `--mark-bg` background, 4px border-radius |
+The intro and bio share one size, from 20px on phones to 24px on desktop. Project titles, descriptions, and section labels share a 20px size. Section labels use `--fg-muted`. The default body size is 18px.
+
+Icons scale with the adjacent text. Navigation and inline project marks use 1.1em. On Projects, marks use 0.9em and stars and external arrows use 0.85em.
 
 ## Colors
 
@@ -50,10 +44,10 @@ Fully achromatic with one accent color for links.
 
 | Property | Value |
 |----------|-------|
-| Max content width | 650px |
-| Site padding | 40px top, 24px sides |
-| Header to content | 80px |
-| Footer margin-top | 80px |
+| Reading column | Up to 912px |
+| Featured gallery | Up to 1400px on desktop and 912px on tablets |
+| Site padding | 26–48px top and bottom, 20–52px sides |
+| Section gap | 40–64px |
 
 ## Components
 
@@ -64,23 +58,23 @@ Flowing prose paragraph: avatar + name link + description + icon/link pairs for 
 Centered: theme toggle, GitHub + Email links, last commit hash link.
 
 ### Home Page
-Single `<p>` in tagline style (22px). Bio text with indented paragraphs using `<br>` + `&nbsp;` indentation. "Let's talk" links to email.
+Short paragraphs use the tagline style. Project links include icons and show screenshots on hover or keyboard focus.
 
 ### Projects Page
-Projects with images: 2-column grid (1.5fr text / 1fr image card). Image cards have grid-pattern background, 20px border-radius, 1px border. Projects without images: plain list items. Responsive breakpoint at 550px stacks to 1 column.
+The four featured projects share a wide row on desktop, wrap to two per row on tablets and stack on phones. Each caption sits below its screenshot. Side projects use a compact index. Dotted lines connect names to descriptions on desktop. On phones the descriptions sit under the names. Only positive GitHub star counts appear. Cursor previews stay off this page.
 
 ### Blog
 Post list with empty state text. Post page: title, date + reading time, `.prose` wrapper for MDX content.
 
 ### 404
-Centered ASCII starfield with "404" in the middle. "Nothing here." below.
+The 404 and empty blog share a centered message with a few birds in light mode and ASCII stars in dark mode. The sky scrolls at 8% of the page speed. The pointer only changes brightness. Reduced motion keeps the sky still.
 
 ## Prose/Blog Styles
 
 - Links: underlined with `--accent` color, 2px thickness
 - Bold: font-weight 600
-- Code blocks: `--bg-secondary` background, 12px border-radius, 1px border, 15px font size
-- Inline code: `--mark-bg` background, 4px border-radius, 0.9em font size
+- Code blocks: `--bg-secondary` background, 12px border-radius, 1px border
+- Inline code: `--mark-bg` background, 4px border-radius
 - Blockquotes: 3px left border, `--fg-muted` color, 20px padding-left
 - Tables: full width, `--border` bottom on cells, 2px border on thead
 - Horizontal rules: 1px `--border`, 48px margin

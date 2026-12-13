@@ -1,6 +1,6 @@
 import type { BlogPostMeta } from "@/lib/blog";
 import { BlogPostCard } from "@/components/blog/blog-post-card";
-import { Text } from "@/components/ui/text";
+import { StarfieldMessage } from "@/components/starfield-message";
 
 interface BlogPostListProps {
   posts: BlogPostMeta[];
@@ -8,7 +8,7 @@ interface BlogPostListProps {
 
 export function BlogPostList({ posts }: BlogPostListProps) {
   if (posts.length === 0) {
-    return <Text muted as="p">No posts yet. Check back soon.</Text>;
+    return <StarfieldMessage message="No posts yet. Check back soon." />;
   }
 
   return (
