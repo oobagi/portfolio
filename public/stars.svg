@@ -1,0 +1,65 @@
+<svg id="animated" xmlns="http://www.w3.org/2000/svg" width="694" height="573" viewBox="0 0 694 573">
+  <style>
+    /* At rest the animated mask matches the opacity of the static sky. */
+    :target > circle, :target > use { opacity: .21 }
+    :target > g { opacity: .13 }
+    #highlight:target ~ use { stroke-width: 1.65 }
+    #highlight:target ~ circle, #highlight:target ~ g circle {
+      stroke: black;
+      stroke-width: 1;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: .2 }
+      13% { opacity: .29 }
+      19% { opacity: .14 }
+      21% { opacity: .96 }
+      23% { opacity: .32 }
+      25% { opacity: .54 }
+      29% { opacity: .2 }
+      60% { opacity: .25 }
+      68% { opacity: .15 }
+      72% { opacity: .32 }
+      85% { opacity: .18 }
+    }
+    :target .a { animation: twinkle 8.3s ease-in-out infinite }
+    :target .b { animation: twinkle 11.1s ease-in-out -6s infinite }
+    :target .c { animation: twinkle 7.7s ease-in-out -1.6s infinite }
+    :target .d { animation: twinkle 9.7s ease-in-out -4s infinite }
+  </style>
+  <defs>
+    <path id="star" d="M0 -3.5V3.5M-3 -1.75L3 1.75M-3 1.75L3 -1.75" stroke="black" stroke-linecap="round"/>
+  </defs>
+  <g id="highlight"/>
+  <use class="a" href="#star" x="122" y="163"/>
+  <use class="b" href="#star" transform="translate(565 76) scale(.75)"/>
+  <use class="c" href="#star" transform="translate(269 455) scale(.8)"/>
+  <use class="d" href="#star" x="633" y="373"/>
+  <circle cx="43" cy="53" r="1"/>
+  <circle class="d" cx="237" cy="91" r="1.2"/>
+  <circle cx="365" cy="34" r=".9"/>
+  <circle class="a" cx="451" cy="140" r="1.2"/>
+  <circle class="b" cx="57" cy="312" r="1.15"/>
+  <circle cx="167" cy="354" r=".9"/>
+  <circle cx="283" cy="218" r="1"/>
+  <circle cx="380" cy="330" r="1.1"/>
+  <circle class="c" cx="514" cy="256" r="1.2"/>
+  <circle cx="657" cy="196" r=".9"/>
+  <circle class="a" cx="109" cy="486" r="1"/>
+  <circle class="b" cx="477" cy="519" r="1.2"/>
+  <circle cx="601" cy="495" r="1"/>
+  <g opacity=".6">
+    <circle cx="17" cy="183" r="1"/>
+    <circle cx="179" cy="134" r=".85"/>
+    <circle cx="316" cy="155" r="1"/>
+    <circle cx="529" cy="32" r=".85"/>
+    <circle cx="145" cy="273" r="1"/>
+    <circle cx="326" cy="361" r="1"/>
+    <circle cx="431" cy="222" r=".9"/>
+    <circle cx="575" cy="313" r=".9"/>
+    <circle cx="74" cy="541" r=".85"/>
+    <circle cx="201" cy="503" r="1"/>
+    <circle cx="382" cy="461" r="1"/>
+    <circle cx="510" cy="393" r="1"/>
+    <circle cx="661" cy="551" r=".9"/>
+  </g>
+</svg>

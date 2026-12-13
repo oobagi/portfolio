@@ -4,6 +4,7 @@ import { ThemeScript } from "@/components/theme-provider";
 import { TaglineNav } from "@/components/tagline-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LastUpdated } from "@/components/last-updated";
+import { SiteTexture } from "@/components/site-texture";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -71,6 +72,7 @@ export default function RootLayout({
             }),
           }}
         />
+        <SiteTexture />
         <div className="site">
           <header className="site-header">
             <TaglineNav />

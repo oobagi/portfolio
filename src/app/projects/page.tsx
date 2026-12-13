@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import { getProjects } from "@/lib/github";
+import Image from "next/image";
+import {
+  AppWindow,
+  ArrowUpRight,
+  Camera,
+  MessageCircle,
+  type LucideIcon,
+} from "lucide-react";
+import { getProjectStars } from "@/lib/github";
+import { featuredProjects, sideProjects } from "@/lib/projects";
 import { contributions, PR_ICONS } from "@/lib/contributions";
-import { ProjectCard } from "@/components/project-card";
+import { StarCount } from "@/components/star-count";
 import { ListItem } from "@/components/ui/list-item";
-import { HStack } from "@/components/ui/stack";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -15,54 +23,126 @@ export const metadata: Metadata = {
   },
 };
 
+const icons: Record<string, LucideIcon> = {
+  picturethat: Camera,
+  mark: MessageCircle,
+};
+
+function ProjectArrow() {
+  return (
+    <ArrowUpRight
+      className="project-arrow"
+      viewBox="4 4 16 16"
+      strokeWidth={1.5}
+      aria-hidden="true"
+    />
+  );
+}
+
 export default async function ProjectsPage() {
-  const projects = await getProjects();
-  const featured = projects.filter((p) => p.image);
-  const rest = projects.filter((p) => !p.image);
+  const stars = await getProjectStars();
 
   return (
     <div className="projects-page">
-      {featured.map((project) => (
-        <ProjectCard key={project.name} project={project} />
-      ))}
-      {rest.length > 0 && (
-        <div className="projects-grid-section">
-          <h2 className="projects-grid-section-label">Other</h2>
-          <div className="projects-grid-section-content">
-            {rest.map((project) => (
-              <ListItem key={project.name} href={project.url} external>
-                <span className="list-item-title">{project.name}</span>
-                {project.description && (
-                  <p className="text-muted project-desc">{project.description}</p>
-                )}
-              </ListItem>
-            ))}
-          </div>
-        </div>
-      )}
-      {contributions.length > 0 && (
-        <div className="projects-grid-section">
-          <h2 className="projects-grid-section-label">
-            <a href="https://github.com/oobagi" target="_blank" rel="noopener noreferrer" className="section-label-link">
-              OSS Contributions <span aria-hidden>&#8599;</span>
-            </a>
-          </h2>
-          <div className="projects-grid-section-content">
-            {contributions.map((c) => {
-              const { icon: PrIcon, className } = PR_ICONS[c.state];
-              return (
-                <ListItem key={c.url} href={c.url} external>
-                  <HStack gap={8}>
-                    <PrIcon size={14} className={className} />
-                    <span className="list-item-title">{c.repo}</span>
-                  </HStack>
-                  <p className="text-muted project-desc">{c.description}</p>
-                </ListItem>
-              );
-            })}
-          </div>
-        </div>
-      )}
+      <section className="featured-projects" aria-labelledby="featured-heading">
+        <h1 id="featured-heading" className="visually-hidden">
+          Featured projects
+        </h1>
+        {Object.entries(featuredProjects).map(([id, project]) => (
+          <a
+            key={id}
+            href={project.url}
+            className="featured-project"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div className={`project-art project-art-${id}`}>
+              <Image
+                className="featured-screenshot"
+                src={project.image}
+                width={900}
+                height={600}
+                alt=""
+              />
+            </div>
+            <div className="featured-caption">
+              <h2>
+                <Image
+                  className={
+                    id === "cottonwood"
+                      ? "project-icon tree-icon"
+                      : "project-icon"
+                  }
+                  src={project.icon}
+                  width={36}
+                  height={36}
+                  alt=""
+                />
+                <span className="featured-name">
+                  {"shortName" in project ? project.shortName : project.name}
+                </span>
+                <ProjectArrow />
+                <StarCount count={stars.get(id) ?? 0} />
+              </h2>
+              <p className="text-muted">{project.category}</p>
+            </div>
+          </a>
+        ))}
+      </section>
+
+      <section className="project-index">
+        <h2>Side projects</h2>
+        {Object.entries(sideProjects).map(([id, project]) => {
+          const { name, category } = project;
+          const url =
+            "url" in project ? project.url : `https://github.com/oobagi/${id}`;
+          const Icon = icons[id] ?? AppWindow;
+          return (
+            <ListItem key={id} href={url} external>
+              {"icon" in project ? (
+                <Image
+                  className="index-icon"
+                  src={project.icon}
+                  width={36}
+                  height={36}
+                  alt=""
+                />
+              ) : (
+                <Icon className="index-icon" aria-hidden="true" />
+              )}
+              <span className="index-name">{name}</span>
+              <StarCount count={stars.get(id) ?? 0} />
+              <span className="index-leader" />
+              <span className="index-detail">{category}</span>
+              <ProjectArrow />
+            </ListItem>
+          );
+        })}
+      </section>
+
+      <section className="project-index contributions">
+        <h2>
+          <a
+            className="section-label-link"
+            href="https://github.com/oobagi"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open source contributions <ProjectArrow />
+          </a>
+        </h2>
+        {contributions.map((item) => {
+          const { icon: PrIcon, className } = PR_ICONS[item.state];
+          return (
+            <ListItem key={item.url} href={item.url} external>
+              <PrIcon className={className} aria-hidden="true" />
+              <span className="index-name">{item.repo}</span>
+              <span className="index-detail">{item.description}</span>
+              <ProjectArrow />
+            </ListItem>
+          );
+        })}
+      </section>
     </div>
   );
 }
