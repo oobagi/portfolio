@@ -1,51 +1,25 @@
 "use client";
 
-import { useRef, type CSSProperties, type PointerEvent } from "react";
-import { createStore } from "@/lib/store";
+import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { AppIcon, GearIcon, SpeakerIcon, type AppGlyph } from "./icons";
+import "./apps.css";
 
 interface Channel {
   name: string;
   glyph: AppGlyph;
   color: string;
+  start: number;
 }
 
 const channels: Channel[] = [
-  { name: "Browser", glyph: "browser", color: "#3b82f6" },
-  { name: "Game", glyph: "game", color: "#8b5cf6" },
-  { name: "Meeting", glyph: "meeting", color: "#22a559" },
-  { name: "Music", glyph: "music", color: "#f0476b" },
+  { name: "Browser", glyph: "browser", color: "#3b82f6", start: 0.5 },
+  { name: "Game", glyph: "game", color: "#8b5cf6", start: 0 },
+  { name: "Meeting", glyph: "meeting", color: "#22a559", start: 1 },
+  { name: "Music", glyph: "music", color: "#f0476b", start: 0.35 },
 ];
-
-interface MixyState {
-  master: number;
-  lastMaster: number;
-  levels: Record<string, number>;
-  unmuted: Record<string, number>;
-}
-
-export const mixy = createStore<MixyState>({
-  master: 0.8,
-  lastMaster: 0.8,
-  levels: { Browser: 0.5, Game: 0, Meeting: 1, Music: 0.35 },
-  unmuted: { Game: 0.7 },
-});
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const percent = (value: number) => `${Math.round(value * 100)}%`;
-
-function setMaster(master: number) {
-  const { master: current, lastMaster } = mixy.get();
-  mixy.set({ master, lastMaster: master === 0 && current > 0 ? current : lastMaster });
-}
-
-function setLevel(name: string, level: number) {
-  const { levels, unmuted } = mixy.get();
-  mixy.set({
-    levels: { ...levels, [name]: level },
-    unmuted: level === 0 && levels[name] > 0 ? { ...unmuted, [name]: levels[name] } : unmuted,
-  });
-}
 
 /** Arrow keys move a dial or fader the way they move a native slider. */
 function step(key: string, value: number) {
@@ -56,7 +30,7 @@ function step(key: string, value: number) {
   return null;
 }
 
-function MasterKnob({ level }: { level: number }) {
+function MasterKnob({ level, onChange }: { level: number; onChange: (level: number) => void }) {
   const drag = useRef<{ x: number; y: number; level: number } | null>(null);
   const radius = 23.75;
   const length = 2 * Math.PI * radius;
@@ -79,15 +53,15 @@ function MasterKnob({ level }: { level: number }) {
         const start = drag.current;
         if (!start) return;
         const moved = event.clientX - start.x - (event.clientY - start.y);
-        setMaster(clamp(start.level + moved / 150));
+        onChange(clamp(start.level + moved / 150));
       }}
       onLostPointerCapture={() => (drag.current = null)}
-      onDoubleClick={() => setMaster(1)}
+      onDoubleClick={() => onChange(1)}
       onKeyDown={(event) => {
         const next = step(event.key, level);
         if (next === null) return;
         event.preventDefault();
-        setMaster(next);
+        onChange(next);
       }}
     >
       <svg width="56" height="56" viewBox="-28 -28 56 56" aria-hidden="true">
@@ -110,15 +84,22 @@ function MasterKnob({ level }: { level: number }) {
   );
 }
 
-function Fader({ channel, level }: { channel: Channel; level: number }) {
-  const { name, glyph, color } = channel;
+function Fader({ name, glyph, color, start }: Channel) {
+  const [level, setLevel] = useState(start);
+  /** Where unmuting goes back to. */
+  const [unmuted, setUnmuted] = useState(start || 0.7);
+
+  function change(next: number) {
+    if (next === 0 && level > 0) setUnmuted(level);
+    setLevel(next);
+  }
 
   function follow(event: PointerEvent<HTMLDivElement>) {
     const box = event.currentTarget.getBoundingClientRect();
     const at = clamp((event.clientX - box.left) / box.width);
     // Easy to land exactly on silent, half and full.
     const snapped = [0, 0.5, 1].find((stop) => Math.abs(stop - at) < 0.015);
-    setLevel(name, snapped ?? Math.round(at * 100) / 100);
+    change(snapped ?? Math.round(at * 100) / 100);
   }
 
   return (
@@ -143,7 +124,7 @@ function Fader({ channel, level }: { channel: Channel; level: number }) {
           const next = step(event.key, level);
           if (next === null) return;
           event.preventDefault();
-          setLevel(name, next);
+          change(next);
         }}
       />
       <span className="mixy-icon">
@@ -155,7 +136,7 @@ function Fader({ channel, level }: { channel: Channel; level: number }) {
         type="button"
         className="mixy-mute"
         aria-label={`${level === 0 ? "Unmute" : "Mute"} ${name}`}
-        onClick={() => setLevel(name, level > 0 ? 0 : (mixy.get().unmuted[name] ?? 1))}
+        onClick={() => change(level > 0 ? 0 : unmuted)}
       >
         <SpeakerIcon muted={level === 0} width={15} height={15} />
       </button>
@@ -164,12 +145,18 @@ function Fader({ channel, level }: { channel: Channel; level: number }) {
 }
 
 export function MixyPanel() {
-  const { master, lastMaster, levels } = mixy.use();
+  const [master, setLevel] = useState(0.8);
+  const [unmuted, setUnmuted] = useState(0.8);
+
+  function setMaster(next: number) {
+    if (next === 0 && master > 0) setUnmuted(master);
+    setLevel(next);
+  }
 
   return (
     <div className="mac-panel mixy">
       <div className="mixy-header">
-        <MasterKnob level={master} />
+        <MasterKnob level={master} onChange={setMaster} />
         <div className="mac-heading">
           <span>Master</span>
           <strong>{percent(master)}</strong>
@@ -178,7 +165,7 @@ export function MixyPanel() {
           type="button"
           className="mac-button"
           aria-label={master === 0 ? "Unmute everything" : "Mute everything"}
-          onClick={() => setMaster(master === 0 ? lastMaster : 0)}
+          onClick={() => setMaster(master === 0 ? unmuted : 0)}
         >
           <SpeakerIcon muted={master === 0} />
         </button>
@@ -186,7 +173,7 @@ export function MixyPanel() {
       </div>
       <div className="mixy-faders">
         {channels.map((channel) => (
-          <Fader key={channel.name} channel={channel} level={levels[channel.name]} />
+          <Fader key={channel.name} {...channel} />
         ))}
       </div>
     </div>

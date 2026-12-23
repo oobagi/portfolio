@@ -1,10 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="750" viewBox="0 0 1000 750" fill="none" stroke="black" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" preserveAspectRatio="none" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round">
   <defs>
     <path id="gull" d="M0 0q6 -1 10 4Q13 -2 22 -3" stroke-width="1.6"/>
   </defs>
-  <use href="#gull" transform="translate(420 548) scale(1.5)"/>
-  <use href="#gull" transform="translate(372 518) rotate(-8) scale(1)"/>
-  <use href="#gull" transform="translate(470 512) rotate(10) scale(1.15)"/>
-  <use href="#gull" transform="translate(520 478) rotate(4) scale(.7)"/>
-  <use href="#gull" transform="translate(338 566) rotate(6) scale(.75)"/>
+  <use href="#gull" transform="translate(151 418) rotate(-8)"/>
+  <use href="#gull" transform="translate(122 398) scale(.64)"/>
+  <use href="#gull" transform="translate(184 391) rotate(10) scale(.76)"/>
+  <use href="#gull" transform="translate(1195 96) rotate(6) scale(.8)"/>
+  <use href="#gull" transform="translate(1227 114) scale(.58)"/>
+  <use href="#gull" transform="translate(1302 675) rotate(-11)"/>
+  <use href="#gull" transform="translate(1342 651) rotate(5) scale(.73)"/>
+  <use href="#gull" transform="translate(80 758) rotate(8) scale(.8)"/>
+  <use href="#gull" transform="translate(108 779) scale(.6)"/>
 </svg>

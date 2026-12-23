@@ -13,8 +13,6 @@ const nextConfig: NextConfig = {
         destination: "/jadenwatson.pdf",
         permanent: true,
       },
-      // The work is on the home page now.
-      { source: "/projects", destination: "/#work", permanent: false },
     ];
   },
 };

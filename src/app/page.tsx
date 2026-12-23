@@ -1,116 +1,94 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, GitMerge } from "lucide-react";
-import { AppIconDemo } from "@/components/demos/app-icon";
-import { LiveSite } from "@/components/demos/live-site";
-import { NotebookDemo } from "@/components/demos/notebook";
-import { YapDemo } from "@/components/demos/yap";
-import { Hero } from "@/components/hero";
-import { ProjectCaption } from "@/components/project-caption";
-import { StarCount } from "@/components/star-count";
-import { contributions } from "@/lib/contributions";
-import { getProjectStars } from "@/lib/github";
-import { otherProjects, projects } from "@/lib/projects";
+import { ProjectLink } from "@/components/project-link";
+import { featuredProjects } from "@/lib/projects";
 
-const title = "Jaden Watson | Product Developer";
+const title = "Jaden Watson | Developer Portfolio";
 const description =
-  "I design and build apps for the Mac, the web, and phones, including Night Owl, Yap, and Mixy. Try them right on the page.";
+  "CS senior at CSU Chico. I build web, mobile, and desktop apps, including Night Owl, Callie AI, and Yap.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  openGraph: { title, description, url: "/" },
+  openGraph: {
+    title,
+    description,
+    url: "/",
+  },
 };
 
-export default async function Home() {
-  const stars = await getProjectStars();
-
+function Project({ id }: { id: keyof typeof featuredProjects }) {
+  const project = featuredProjects[id];
+  const { name, url, image } = project;
+  // Only the library name is long enough to need a line break on phones.
+  const label = id === "cottonwood" ? name.split(" ")[0] : name;
   return (
-    <main>
-      <Hero />
-      <div className="work" id="work">
-        <article className="project project-half">
-          <YapDemo />
-          <ProjectCaption project={projects.yap} stars={stars} />
-        </article>
-        <article className="project project-half">
-          <NotebookDemo />
-          <ProjectCaption project={projects.notebook} stars={stars} />
-        </article>
-
-        <article className="project">
-          <LiveSite
-            name="Night Owl"
-            url={projects.nightOwl.url}
-            poster="/projects/night-owl-desktop.webp"
-            posterPhone="/projects/night-owl-phone.webp"
-            height={800}
-            heightPhone={640}
+    <ProjectLink
+      href={url}
+      image={image}
+      className="tagline-link"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span className="tagline-nowrap">
+        {"icon" in project && (
+          <Image
+            src={project.icon}
+            alt=""
+            width={28}
+            height={28}
+            className={
+              id === "cottonwood" ? "project-icon tree-icon" : "project-icon"
+            }
           />
-          <ProjectCaption project={projects.nightOwl} stars={stars} />
-        </article>
+        )}
+        {label}
+      </span>
+      {name.slice(label.length)}
+    </ProjectLink>
+  );
+}
 
-        <article className="project project-half">
-          <div className="stage callie">
-            <Image
-              src="/projects/callie-planner.webp"
-              alt="Callie's planner: a week of meals from Monday to Sunday, with cook day highlighted"
-              width={1440}
-              height={1298}
-            />
-          </div>
-          <ProjectCaption project={projects.callie} stars={stars} />
-        </article>
-        <article className="project project-half">
-          <AppIconDemo />
-          <ProjectCaption project={projects.appIcon} stars={stars} />
-        </article>
-
-        <article className="project">
-          <LiveSite
-            name="Cottonwood Community Library"
-            url={projects.cottonwood.url}
-            poster="/projects/cottonwood-desktop.webp"
-            posterPhone="/projects/cottonwood-phone.webp"
-            height={800}
-            heightPhone={640}
-          />
-          <ProjectCaption project={projects.cottonwood} stars={stars} />
-        </article>
-
-        <section className="index">
-          <h2>More</h2>
-          <ul>
-            {otherProjects.map(({ name, detail, url, repo }) => (
-              <li key={name}>
-                <a href={url} target="_blank" rel="noopener noreferrer">
-                  <strong>
-                    {name} <StarCount count={stars.get(repo) ?? 0} />
-                  </strong>
-                  <span>{detail}</span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="index">
-          <h2>Open source</h2>
-          <ul>
-            {contributions.map(({ repo, url, description }) => (
-              <li key={url}>
-                <a href={url} target="_blank" rel="noopener noreferrer">
-                  <strong>
-                    {repo} <GitMerge size={16} aria-label="Merged" className="merged" />
-                  </strong>
-                  <span>{description}</span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-    </main>
+export default function Home() {
+  return (
+    <div className="tagline">
+      <p>
+        CS senior at{" "}
+        <span className="tagline-nowrap">
+          <Image
+            src="/csu-chico-emblem.webp"
+            alt="California State University, Chico"
+            width={132}
+            height={132}
+            className="tagline-emblem"
+          />{" "}
+          CSU Chico.
+        </span>{" "}
+        <span className="text-muted">
+          I build web, mobile, and desktop apps, mostly in TypeScript, Python,
+          and Swift.
+        </span>
+      </p>
+      <p className="text-muted">
+        I started <Project id="night-owl" />, where I build AI receptionists
+        that answer calls and book jobs for local businesses. I also rebuilt the{" "}
+        <Project id="cottonwood" /> website so staff can post news and events
+        just by asking ChatGPT.
+      </p>
+      <p className="text-muted">
+        A classmate and I built <Project id="callie-ai" /> to turn a week of
+        meals into one shopping list and a step-by-step cooking plan. I also
+        made <Project id="yap" />, an open-source dictation app for Mac and
+        Windows.
+      </p>
+      <p className="text-muted">
+        I graduate in December 2026 and I&apos;m looking for a full-time
+        software engineering role. If you&apos;re hiring,{" "}
+        <a href="mailto:jadenwatsond@gmail.com" className="tagline-link">
+          let&apos;s talk
+        </a>
+        .
+      </p>
+    </div>
   );
 }

@@ -1,35 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { createStore } from "@/lib/store";
-import { CupIcon, GearIcon, PlayIcon, StopIcon } from "./icons";
-
-interface CappuccinoState {
-  /** How long the Mac stays awake, in seconds. Null while off, Infinity with no end. */
-  length: number | null;
-  /** When the time runs out. Null until the page is running, or with no end. */
-  endsAt: number | null;
-  lastLength: number;
-  displayOn: boolean;
-}
-
-export const cappuccino = createStore<CappuccinoState>({
-  length: 8100,
-  endsAt: null,
-  lastLength: 8100,
-  displayOn: true,
-});
+import { GearIcon, PlayIcon, StopIcon } from "./icons";
+import "./apps.css";
 
 const hour = 3600;
 const choices = [hour / 4, hour / 2, hour, 2 * hour, 3 * hour, 4 * hour, 8 * hour];
-
-function start(length: number) {
-  cappuccino.set({ length, lastLength: length, endsAt: length === Infinity ? null : Date.now() + length * 1000 });
-}
-
-function stop() {
-  cappuccino.set({ length: null, endsAt: null });
-}
 
 /** "2h 15m", "45m" or "30s". */
 function shortTime(seconds: number) {
@@ -61,26 +37,6 @@ function timeOf(level: number) {
   return Math.max(300, Math.round(seconds / step) * step);
 }
 
-/** Seconds left, counted down while there is an end. */
-function useRemaining() {
-  const { length, endsAt } = cappuccino.use();
-  const [now, setNow] = useState(0);
-
-  useEffect(() => {
-    if (endsAt === null) return;
-    const tick = () => {
-      if (Date.now() >= endsAt) stop();
-      else setNow(Date.now());
-    };
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
-  }, [endsAt]);
-
-  if (length === null || endsAt === null) return length;
-  return Math.min(length, Math.max(0, (endsAt - now) / 1000));
-}
-
 // The cup is drawn 196 by 150, with the glass 118 by 132 at its left.
 const cup = { width: 196, height: 150, left: 27.4, glass: 117.6, floor: 132 };
 
@@ -110,10 +66,12 @@ function Cup({
   remaining,
   pouring,
   onPour,
+  onStart,
 }: {
   remaining: number | null;
   pouring: number | null;
   onPour: (seconds: number | null) => void;
+  onStart: (seconds: number) => void;
 }) {
   const from = useRef<number | null>(null);
   const seconds = pouring ?? remaining;
@@ -145,7 +103,7 @@ function Cup({
       onPointerMove={pour}
       onLostPointerCapture={() => {
         from.current = null;
-        if (pouring !== null) start(pouring);
+        if (pouring !== null) onStart(pouring);
         onPour(null);
       }}
       onKeyDown={(event) => {
@@ -153,7 +111,7 @@ function Cup({
         if (!by) return;
         event.preventDefault();
         const current = remaining === null || remaining === Infinity ? 0 : remaining;
-        start(Math.min(most, Math.max(900, Math.round((current + by) / 60) * 60)));
+        onStart(Math.min(most, Math.max(900, Math.round((current + by) / 60) * 60)));
       }}
     >
       <defs>
@@ -177,12 +135,44 @@ const bowl =
   "M27.4 8a8 8 0 0 1 8-8h101.6a8 8 0 0 1 8 8v74.6a49.4 49.4 0 0 1-49.4 49.4h-18.8a49.4 49.4 0 0 1-49.4-49.4Z";
 
 export function CappuccinoPanel() {
-  const { length, endsAt, lastLength, displayOn } = cappuccino.use();
-  const remaining = useRemaining();
+  /** Seconds to stay awake. Null while off, Infinity with no end. */
+  const [length, setLength] = useState<number | null>(8100);
+  const [lastLength, setLastLength] = useState(8100);
+  /** Null until the page is running, or with no end. */
+  const [endsAt, setEndsAt] = useState<number | null>(null);
+  const [now, setNow] = useState(0);
+  const [displayOn, setDisplayOn] = useState(true);
   /** The time being poured, while dragging. */
   const [pouring, setPouring] = useState<number | null>(null);
 
-  let label = "Your Mac can sleep";
+  function start(seconds: number) {
+    setLength(seconds);
+    setLastLength(seconds);
+    setNow(Date.now());
+    setEndsAt(seconds === Infinity ? null : Date.now() + seconds * 1000);
+  }
+
+  function stop() {
+    setLength(null);
+    setEndsAt(null);
+  }
+
+  // The page arrives with time already poured, and starts counting here.
+  useEffect(() => start(8100), []);
+
+  useEffect(() => {
+    if (endsAt === null) return;
+    const timer = setInterval(() => {
+      if (Date.now() >= endsAt) stop();
+      else setNow(Date.now());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [endsAt]);
+
+  const remaining =
+    length === null || endsAt === null ? length : Math.min(length, Math.max(0, (endsAt - now) / 1000));
+
+  let label = length === null ? "Your Mac can sleep" : "Awake";
   if (pouring !== null) label = `Until ${clock(Date.now() + pouring * 1000)}`;
   else if (endsAt !== null) label = `Awake until ${clock(endsAt)}`;
   else if (length === Infinity) label = "Awake until you stop it";
@@ -209,7 +199,7 @@ export function CappuccinoPanel() {
         </button>
         <GearIcon className="mac-gear" />
       </div>
-      <Cup remaining={remaining} pouring={pouring} onPour={setPouring} />
+      <Cup remaining={remaining} pouring={pouring} onPour={setPouring} onStart={start} />
       <div className="cappuccino-choices" role="group" aria-label="Stay awake for">
         {choices.map((choice) => (
           <button key={choice} type="button" onClick={() => start(choice)}>
@@ -225,33 +215,11 @@ export function CappuccinoPanel() {
         className="mac-switch"
         role="switch"
         aria-checked={displayOn}
-        onClick={() => cappuccino.set({ displayOn: !displayOn })}
+        onClick={() => setDisplayOn(!displayOn)}
       >
         Keep the display on
         <i aria-hidden="true" />
       </button>
     </div>
-  );
-}
-
-/** Cappuccino's menu bar icon. The cup empties as time runs out. */
-export function CappuccinoIcon() {
-  const { length, endsAt } = cappuccino.use();
-  const remaining = useRemaining();
-
-  // The page arrives with time already poured, and starts counting here.
-  useEffect(() => {
-    if (length !== null && length !== Infinity && endsAt === null) start(length);
-  }, [length, endsAt]);
-
-  return (
-    <>
-      <CupIcon level={remaining === null ? null : levelOf(remaining)} />
-      {remaining !== null && remaining !== Infinity && (
-        <span className="menubar-time">
-          {remaining > 5400 ? `${Math.round(remaining / hour)}h` : shortTime(remaining)}
-        </span>
-      )}
-    </>
   );
 }

@@ -1,15 +1,12 @@
-/* The three apps share one panel, as they do on the Mac. Sizes and colors
-   come from their SwiftUI source. */
-
-.mac-window {
-  max-width: 100%;
-}
+/* Working copies of the three Mac apps. Sizes and colors come from their
+   SwiftUI source. */
 
 .mac-panel {
+  isolation: isolate;
   --primary: #1d1d1f;
   --secondary: rgb(60 60 67 / 72%);
   --ink: 0 0 0;
-  max-width: 100%;
+  max-width: calc(100% - 24px);
   padding: 16px;
   border-radius: 15px;
   background: rgb(246 246 248 / 84%);
@@ -19,7 +16,7 @@
     0 0 0 0.5px rgb(0 0 0 / 22%),
     0 12px 40px rgb(16 30 44 / 28%);
   color: var(--primary);
-  font: 500 12px/1.3 var(--font-system);
+  font: 500 12px/1.3 -apple-system, BlinkMacSystemFont, var(--font-sans);
   font-variant-numeric: tabular-nums;
   text-align: left;
   user-select: none;
@@ -74,24 +71,6 @@
 
 .mac-button:hover {
   background: rgb(var(--ink) / 7%);
-}
-
-.mac-push {
-  height: 24px;
-  padding-inline: 10px;
-  border-radius: 12px;
-  background: rgb(var(--ink) / 10%);
-  font-weight: 500;
-}
-
-.mac-push:hover {
-  background: rgb(var(--ink) / 16%);
-}
-
-.mac-push-stop,
-.mac-push-stop:hover {
-  background: #dc3c3d;
-  color: #fff;
 }
 
 .mac-segments {
@@ -311,114 +290,6 @@
   background: rgb(var(--ink) / 45%);
 }
 
-.headroom-map-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 24px;
-  margin-bottom: 8px;
-}
-
-.headroom-map-header > :first-child {
-  flex: 1;
-}
-
-.headroom-back {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 100%;
-}
-
-.headroom-readout {
-  white-space: nowrap;
-}
-
-.headroom-tiles {
-  position: relative;
-  height: 238px;
-  margin-right: -2px;
-  animation: headroom-tiles 250ms ease-out;
-}
-
-@keyframes headroom-tiles {
-  from { opacity: 0; }
-}
-
-.headroom-tile {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--tint) 38%, transparent);
-  transition: left 350ms ease, top 350ms ease, width 350ms ease, height 350ms ease, background-color 120ms ease, opacity 200ms ease;
-}
-
-.headroom-tile:hover {
-  background: color-mix(in srgb, var(--tint) 52%, transparent);
-}
-
-.headroom-tile[data-stopping] {
-  opacity: 0.5;
-}
-
-.headroom-tile > .app-icon {
-  margin: 7px;
-}
-
-.headroom-tile > .app-icon:last-child {
-  margin: auto;
-}
-
-.headroom-label {
-  display: grid;
-  margin-top: auto;
-  padding: 7px;
-}
-
-.headroom-label strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.headroom-label span {
-  color: var(--secondary);
-}
-
-.headroom-open {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px;
-}
-
-.headroom-stop {
-  position: absolute;
-  top: 0;
-  right: 0;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-}
-
-.headroom-stop::before {
-  content: "";
-  grid-area: 1 / 1;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: rgb(var(--ink) / 16%);
-}
-
-.headroom-stop:hover::before {
-  background: rgb(var(--ink) / 30%);
-}
-
-.headroom-stop svg {
-  grid-area: 1 / 1;
-}
-
 .headroom-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -607,7 +478,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .headroom-tile,
   .headroom-busiest div::before {
     transition: none;
   }
