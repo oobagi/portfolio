@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import { ThemeScript } from "@/components/theme-provider";
-import { TaglineNav } from "@/components/tagline-nav";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { MenuBar } from "@/components/menu-bar";
 import { LastUpdated } from "@/components/last-updated";
-import { SiteTexture } from "@/components/site-texture";
+import { getAllPosts } from "@/lib/blog";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,10 +13,10 @@ export const metadata: Metadata = {
     default: "Jaden Watson",
     template: "%s | Jaden Watson",
   },
-  description: "Personal portfolio and blog showcasing my best projects.",
+  description: "Jaden Watson designs and builds apps for the Mac, the web, and phones.",
   openGraph: {
     title: "Jaden Watson",
-    description: "Personal portfolio and blog showcasing my best projects.",
+    description: "Jaden Watson designs and builds apps for the Mac, the web, and phones.",
     url: "https://jadenwatson.me",
     siteName: "Jaden Watson",
     type: "website",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Jaden Watson — Developer Portfolio",
+        alt: "Jaden Watson",
       },
     ],
   },
@@ -51,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className={GeistSans.variable}>
+    <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
         <ThemeScript />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -67,30 +67,23 @@ export default function RootLayout({
               "@type": "Person",
               name: "Jaden Watson",
               url: "https://jadenwatson.me",
-              jobTitle: "Software Developer",
+              jobTitle: "Product Developer",
               sameAs: ["https://github.com/oobagi"],
             }),
           }}
         />
-        <SiteTexture />
-        <div className="site">
-          <header className="site-header">
-            <TaglineNav />
-          </header>
-
-          <main className="site-body">
-            {children}
-          </main>
-
-          <footer className="site-footer">
-            <ThemeToggle />
-            <nav className="footer-links">
-              <a href="https://github.com/oobagi" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="mailto:jadenwatsond@gmail.com">Email</a>
-            </nav>
-            <LastUpdated />
-          </footer>
-        </div>
+        <MenuBar hasPosts={getAllPosts().length > 0} />
+        {children}
+        <footer className="site-footer">
+          <a href="mailto:jadenwatsond@gmail.com">Email</a>
+          <a href="https://github.com/oobagi" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/jadendwatson" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <LastUpdated />
+        </footer>
       </body>
     </html>
   );

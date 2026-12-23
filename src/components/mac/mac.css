@@ -1,0 +1,614 @@
+/* The three apps share one panel, as they do on the Mac. Sizes and colors
+   come from their SwiftUI source. */
+
+.mac-window {
+  max-width: 100%;
+}
+
+.mac-panel {
+  --primary: #1d1d1f;
+  --secondary: rgb(60 60 67 / 72%);
+  --ink: 0 0 0;
+  max-width: 100%;
+  padding: 16px;
+  border-radius: 15px;
+  background: rgb(246 246 248 / 84%);
+  backdrop-filter: blur(40px) saturate(1.6);
+  -webkit-backdrop-filter: blur(40px) saturate(1.6);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 22%),
+    0 12px 40px rgb(16 30 44 / 28%);
+  color: var(--primary);
+  font: 500 12px/1.3 var(--font-system);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dark .mac-panel {
+  --primary: #f5f5f7;
+  --secondary: rgb(235 235 245 / 64%);
+  --ink: 255 255 255;
+  background: rgb(38 38 42 / 82%);
+  box-shadow:
+    0 0 0 0.5px rgb(255 255 255 / 26%),
+    0 12px 40px rgb(0 0 0 / 50%);
+}
+
+.mac-panel strong {
+  font-weight: 600;
+}
+
+.mac-secondary,
+.mac-heading span,
+.mac-gear {
+  color: var(--secondary);
+}
+
+.mac-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.mac-heading span {
+  display: block;
+}
+
+.mac-heading strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.mac-gear {
+  flex: none;
+}
+
+.mac-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.mac-button:hover {
+  background: rgb(var(--ink) / 7%);
+}
+
+.mac-push {
+  height: 24px;
+  padding-inline: 10px;
+  border-radius: 12px;
+  background: rgb(var(--ink) / 10%);
+  font-weight: 500;
+}
+
+.mac-push:hover {
+  background: rgb(var(--ink) / 16%);
+}
+
+.mac-push-stop,
+.mac-push-stop:hover {
+  background: #dc3c3d;
+  color: #fff;
+}
+
+.mac-segments {
+  display: flex;
+  padding: 2px;
+  border-radius: 14px;
+  background: rgb(var(--ink) / 8%);
+}
+
+.mac-segments button {
+  height: 24px;
+  padding-inline: 11px;
+  border-radius: 12px;
+}
+
+.mac-segments button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 95%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 16%);
+}
+
+.dark .mac-segments button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 24%);
+}
+
+.app-icon {
+  flex: none;
+}
+
+/* Mixy */
+
+.mixy {
+  width: 312px;
+}
+
+.mixy-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mixy-knob {
+  flex: none;
+  border-radius: 50%;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.mixy-knob-track { stroke: rgb(var(--ink) / 14%); }
+.mixy-knob-level { stroke: #24c2b0; }
+.mixy-knob-face { fill: rgb(var(--ink) / 9%); }
+
+.mixy-faders {
+  display: grid;
+  gap: 6px;
+}
+
+.mixy-fader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding-inline: 9px 2px;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.mixy-fader > :not(.mixy-bar) {
+  position: relative;
+}
+
+.mixy-bar {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgb(var(--ink) / 7%);
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
+.mixy-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tint);
+  opacity: 0.48;
+  transform: scaleX(var(--level));
+  transform-origin: left;
+}
+
+.mixy-bar:hover::before {
+  opacity: 0.62;
+}
+
+.mixy-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.mixy-value {
+  color: var(--secondary);
+}
+
+.mixy-mute {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 44px;
+  color: var(--secondary);
+  pointer-events: auto;
+}
+
+.mixy-fader[data-muted] :is(.mixy-name) { color: var(--secondary); }
+.mixy-fader[data-muted] .mixy-icon { opacity: 0.5; }
+.mixy-fader[data-muted] .mixy-mute { color: inherit; }
+
+.mixy-icon svg {
+  display: block;
+}
+
+/* Headroom */
+
+.headroom {
+  --headroom-normal: #257de0;
+  --headroom-high: #fbb315;
+  --headroom-critical: #dc3c3d;
+  width: 372px;
+}
+
+.dark .headroom {
+  --headroom-normal: #338ced;
+}
+
+.headroom hr {
+  margin-block: 12px;
+  border: 0;
+  border-top: 1px solid rgb(var(--ink) / 10%);
+}
+
+.headroom-swap {
+  display: grid;
+  gap: 10px;
+}
+
+.headroom-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headroom-chart {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.headroom-chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.headroom-threshold path {
+  stroke: rgb(var(--ink) / 28%);
+  stroke-dasharray: 6 4;
+}
+
+.headroom-threshold text {
+  fill: var(--secondary);
+}
+
+.headroom-cursor {
+  stroke: rgb(var(--ink) / 35%);
+}
+
+.headroom-pressure {
+  display: grid;
+  gap: 6px;
+}
+
+.headroom p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.headroom p > :first-child {
+  flex: 1;
+}
+
+.headroom-pressure[data-pressure="warning"] p svg { color: var(--headroom-high); }
+.headroom-pressure[data-pressure="critical"] p svg { color: var(--headroom-critical); }
+
+.headroom-strip {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 8px;
+}
+
+.headroom-strip i {
+  flex: 1 1 0;
+  min-width: 3px;
+  border-radius: 2px;
+  background: rgb(var(--ink) / 14%);
+}
+
+.headroom-strip i[data-pressure="warning"] { background: var(--headroom-high); }
+.headroom-strip i[data-pressure="critical"] { background: var(--headroom-critical); }
+
+.headroom-strip b {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: rgb(var(--ink) / 45%);
+}
+
+.headroom-map-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  margin-bottom: 8px;
+}
+
+.headroom-map-header > :first-child {
+  flex: 1;
+}
+
+.headroom-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+
+.headroom-readout {
+  white-space: nowrap;
+}
+
+.headroom-tiles {
+  position: relative;
+  height: 238px;
+  margin-right: -2px;
+  animation: headroom-tiles 250ms ease-out;
+}
+
+@keyframes headroom-tiles {
+  from { opacity: 0; }
+}
+
+.headroom-tile {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tint) 38%, transparent);
+  transition: left 350ms ease, top 350ms ease, width 350ms ease, height 350ms ease, background-color 120ms ease, opacity 200ms ease;
+}
+
+.headroom-tile:hover {
+  background: color-mix(in srgb, var(--tint) 52%, transparent);
+}
+
+.headroom-tile[data-stopping] {
+  opacity: 0.5;
+}
+
+.headroom-tile > .app-icon {
+  margin: 7px;
+}
+
+.headroom-tile > .app-icon:last-child {
+  margin: auto;
+}
+
+.headroom-label {
+  display: grid;
+  margin-top: auto;
+  padding: 7px;
+}
+
+.headroom-label strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headroom-label span {
+  color: var(--secondary);
+}
+
+.headroom-open {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.headroom-stop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+}
+
+.headroom-stop::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(var(--ink) / 16%);
+}
+
+.headroom-stop:hover::before {
+  background: rgb(var(--ink) / 30%);
+}
+
+.headroom-stop svg {
+  grid-area: 1 / 1;
+}
+
+.headroom-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.headroom-column {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.headroom-busiest {
+  display: grid;
+  gap: 2px;
+}
+
+.headroom-busiest div {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding-inline: 4px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: rgb(var(--ink) / 6%);
+}
+
+.headroom-busiest div::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--share) * 100%);
+  border-radius: 5px;
+  background: var(--tint);
+  opacity: 0.5;
+  transition: width 400ms ease;
+}
+
+.headroom-busiest div > * {
+  position: relative;
+}
+
+.headroom-busiest span {
+  flex: 1;
+}
+
+.headroom-disk {
+  display: grid;
+  grid: repeat(4, 10px) / auto-flow 1fr;
+  gap: 2px;
+}
+
+.headroom-disk i {
+  border-radius: 2px;
+  background: rgb(var(--ink) / 30%);
+}
+
+.headroom-disk i[data-fill="swap"] { background: var(--level); }
+.headroom-disk i[data-fill="free"] { background: color-mix(in srgb, var(--headroom-normal) 18%, transparent); }
+
+.headroom .headroom-legend > i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--level);
+}
+
+.headroom-legend span {
+  flex: 1;
+}
+
+/* Cappuccino */
+
+.cappuccino {
+  width: 312px;
+}
+
+.cappuccino-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cup {
+  --accent: #b87340;
+  --line: #40332e;
+  display: block;
+  margin: 14px auto;
+  border-radius: 8px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.dark .cup {
+  --line: #fff;
+}
+
+.cup-saucer { fill: var(--line); opacity: 0.22; }
+.cup-handle { fill: none; stroke: var(--line); stroke-width: 9; opacity: 0.3; }
+.cup-glass { fill: var(--line); opacity: 0.08; }
+.cup-edge { fill: none; stroke: var(--line); stroke-width: 2; opacity: 0.35; }
+.cup-shine { fill: #fff; opacity: 0.28; }
+.cup-foam { fill: #faf0e0; }
+.cup-milk { fill: color-mix(in srgb, #fae6cc 38%, var(--accent)); }
+.cup-coffee { fill: color-mix(in srgb, #000 42%, var(--accent)); }
+
+.cup-drink {
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.cup-drink[data-active] {
+  opacity: 1;
+}
+
+.cappuccino-choices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.cappuccino-choices button {
+  height: 32px;
+  border-radius: 10px;
+  background: rgb(var(--ink) / 7%);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cappuccino-choices button:hover {
+  background: rgb(var(--ink) / 13%);
+}
+
+.cappuccino-choices button[aria-pressed="true"] {
+  background: rgb(184 115 64 / 55%);
+}
+
+.mac-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.mac-switch i {
+  width: 26px;
+  height: 15px;
+  padding: 1.5px;
+  border-radius: 8px;
+  background: rgb(var(--ink) / 20%);
+  transition: background 150ms ease;
+}
+
+.mac-switch i::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 150ms ease;
+}
+
+.mac-switch[aria-checked="true"] i {
+  background: #b87340;
+}
+
+.mac-switch[aria-checked="true"] i::before {
+  transform: translateX(11px);
+}
+
+@media (pointer: coarse) {
+  .cappuccino-choices button {
+    height: 40px;
+  }
+
+  .mac-switch {
+    min-height: 40px;
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headroom-tile,
+  .headroom-busiest div::before {
+    transition: none;
+  }
+}

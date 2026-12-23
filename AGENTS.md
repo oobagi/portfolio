@@ -18,74 +18,53 @@ Personal portfolio website and blog built with Next.js 15 (App Router), native C
 ```bash
 npm run dev      # Start dev server with Turbopack
 npm run build    # Production build + RSS feed + sitemap
-npm run start    # Serve the out/ directory locally via `npx serve out`
+npx next start   # Serve the production build locally (`npm run start` expects an out/ folder that no longer exists)
 npm run lint     # ESLint (next lint)
 ```
 
-The `build` script chains three steps: `next build && node scripts/generate-rss.mjs && node scripts/generate-sitemap.mjs`. RSS and sitemap are written to both `public/` and `out/`.
+The `build` script chains three steps: `next build && node scripts/generate-rss.mjs && node scripts/generate-sitemap.mjs`. RSS and sitemap are written to `public/`.
 
 ## Structure
 
 ```
 src/
   app/
-    layout.tsx              # Root layout — font, metadata, TaglineNav header, footer
-    page.tsx                # Home page — bio text in tagline style
-    not-found.tsx           # Custom 404 page with ASCII starfield
-    globals.css             # All styles — CSS custom properties, no Tailwind
-    blog/
-      page.tsx              # Blog listing page
-      [slug]/page.tsx       # Individual blog post (MDX rendering + syntax highlighting)
-    projects/
-      page.tsx              # Projects page — 2-col grid for featured, list for rest
+    layout.tsx              # Root layout: fonts, metadata, menu bar, footer
+    page.tsx                # Home, which is also the projects page (/projects redirects to /#work)
+    not-found.tsx           # 404 with stars or birds
+    globals.css             # Tokens, page layout, blog prose
+    blog/                   # Blog list and posts. Linked in the menu bar once a post exists
   components/
-    tagline-nav.tsx         # Header — flowing prose tagline with inline nav links + icons
-    footer.tsx              # Footer with copyright + GitHub link
-    hero-section.tsx        # Hero with name and tagline
-    projects-section.tsx    # Project list (data from GitHub API)
-    contact-section.tsx     # Contact CTA with email link
-    project-card.tsx        # Card displaying a single GitHub repo (2-col or plain list)
-    contributions-section.tsx # OSS contributions section
-    last-updated.tsx        # Git commit hash link in footer
-    social-links.tsx        # Reusable social icon links
-    theme-provider.tsx      # Blocking <script> to prevent FOUC on theme load
-    theme-toggle.tsx        # Dark/light toggle button with localStorage persistence
-    blog/
-      blog-article.tsx      # Blog post renderer (MDXRemote + rehype-pretty-code + remark-gfm)
-      blog-post-card.tsx    # Card for blog listing (date, reading time, title, description)
-      blog-post-list.tsx    # List of blog post cards with empty state
-      mdx-components.tsx    # MDX component overrides (currently empty — .prose handles styling)
-    ui/
-      icon.tsx              # Lucide icon wrapper
-      list-item.tsx         # Generic list item (link or internal)
-      page-layout.tsx       # Page layout wrapper
-      section.tsx           # Section with label + content grid
-      stack.tsx             # HStack, VStack, ZStack layout primitives
-      text.tsx              # Text component with muted variant
-      text-link.tsx         # Styled link component
-      badge.tsx             # Pill badge
-      button.tsx            # Button component
-      skeleton.tsx          # Loading skeleton placeholder
+    menu-bar.tsx            # Site navigation, drawn as a Mac menu bar with the three apps' icons in it
+    hero.tsx                # The site's own "desktop", with one of the apps open
+    mac/                    # Web ports of Mixy, Headroom and Cappuccino
+      apps.tsx              # The list of apps, and which one is open
+      mixy.tsx  headroom.tsx  headroom-data.ts  cappuccino.tsx  icons.tsx  mac.css
+    demos/                  # The other projects' working demos, each with its own CSS
+      yap.tsx               # Hold the key to talk
+      notebook.tsx          # Theme picker, using the CLI's 16 real themes (notebook-themes.ts)
+      app-icon.tsx          # App icon switcher, for a made-up app
+      live-site.tsx         # A capture of a website that becomes the real one when pressed
+    project-caption.tsx     # Name, description, link and stars under a demo
+    star-count.tsx          # GitHub stars, hidden at zero
+    starfield-message.tsx   # Shared by the 404 and an empty blog
+    last-updated.tsx        # Commit hash link in the footer
+    theme-provider.tsx      # Blocking <script> that sets the theme before first paint
+    theme-toggle.tsx        # Dark/light toggle, saved in localStorage
+    blog/                   # Post renderer and list
+    ui/list-item.tsx        # Generic list item
   lib/
-    github.ts               # Fetches repos from GitHub API, sorts by stars, maps to Project type
-    blog.ts                 # Reads MDX files from content/blog/, parses frontmatter + reading time
-    git.ts                  # Gets latest git commit hash for footer
-    contributions.ts        # Fetches OSS contributions
-    rss.ts                  # Generates RSS XML from blog posts
-scripts/
-  generate-rss.mjs          # Post-build script: writes feed.xml to public/ and out/
-  generate-sitemap.mjs      # Post-build script: writes sitemap.xml to public/ and out/
-content/
-  blog/                     # MDX blog posts with frontmatter
-public/
-  robots.txt                # Crawl rules
-  feed.xml                  # RSS feed (generated at build time)
-  sitemap.xml               # XML sitemap (generated at build time)
-  projects/                 # Project icon images (yap.png, notebook-cli.png, portfolio.png)
-  jaden.jpg                 # Avatar photo
-  resume.pdf                # Resume
-docs/
-  design-system.md          # Full design system reference
+    projects.ts             # Every project's copy, link and icon
+    contributions.ts        # Open source contributions
+    github.ts               # Star counts from the GitHub API
+    store.ts                # Small shared state, for apps shown in two places
+    treemap.ts              # Headroom's treemap layout
+    blog.ts                 # Reads content/blog/, parses frontmatter and reading time
+    git.ts                  # Commit hash for the footer
+scripts/                    # Write feed.xml and sitemap.xml after a build
+content/blog/               # MDX posts
+public/projects/            # Project icons and website captures
+DESIGN.md                   # How the site looks and why
 ```
 
 ## Conventions
@@ -93,8 +72,8 @@ docs/
 ### Styling
 
 - Native CSS only. All design tokens live in `src/app/globals.css` as CSS custom properties (`:root` and `.dark`).
-- No Tailwind, no CSS-in-JS. Classes are defined in globals.css and referenced directly.
-- Semantic CSS custom properties (`--bg`, `--fg`, `--fg-muted`, `--border`, `--accent`, `--mark-bg`) remap under the `.dark` class on `<html>`.
+- No Tailwind, no CSS-in-JS. Page layout lives in globals.css. Each demo has a stylesheet beside it.
+- Semantic CSS custom properties (`--bg`, `--fg`, `--fg-muted`, `--border`, `--accent`, `--sky`) remap under the `.dark` class on `<html>`.
 
 ### Components
 
@@ -116,12 +95,14 @@ docs/
 4. All blog styling is handled by `.prose` in globals.css. The `mdx-components.tsx` file is empty.
 5. Run `npm run build` to generate the site, RSS feed, and sitemap. The blog post appears at `/blog/<slug>`.
 
-### GitHub Projects
+### Projects and demos
 
-- `src/lib/github.ts` fetches public repos from the GitHub API (`/users/oobagi/repos`).
-- Repos are filtered (no forks), sorted by stars then by last push date, and capped at 6.
-- Projects with images (defined in `PROJECT_IMAGES` map) get a 2-column card layout with a grid-pattern image card.
-- Language colors are mapped from a hardcoded lookup table in the same file.
+- Add a project's copy to `src/lib/projects.ts`, then place it in `src/app/page.tsx`.
+- Show the product itself, working, not a screenshot of it. Match its real sizes, colors and behavior by reading its source.
+- Use made-up sample data only: no real app lists, client names or customer data.
+- Demos must work with mouse, touch and keyboard, and hold still for `prefers-reduced-motion`.
+- Websites load only after someone presses "Use the live site". Refresh the captures in `public/projects/` when a site changes (2560x1600 desktop, 780x1280 phone).
+- Give a Mac app a `url` in `mac/apps.tsx` only once its repository is public.
 
 ### SEO
 

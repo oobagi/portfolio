@@ -1,28 +1,11 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import remarkGfm from "remark-gfm";
-import type { ComponentPropsWithoutRef } from "react";
-import { ProjectLink } from "@/components/project-link";
-import { featuredProjects, sideProjects } from "@/lib/projects";
 import type { BlogPost } from "@/lib/blog";
 import { formatDate } from "@/lib/format";
 
 interface BlogArticleProps {
   post: BlogPost;
-}
-
-const previews = Object.values({ ...featuredProjects, ...sideProjects }).filter(
-  (project) => "image" in project,
-);
-
-function ArticleLink(props: ComponentPropsWithoutRef<"a">) {
-  const url = props.href?.split(/[?#]/)[0].replace(/\/$/, "");
-  const project = previews.find((item) => item.url === url);
-  return project ? (
-    <ProjectLink {...props} image={project.image} />
-  ) : (
-    <a {...props} />
-  );
 }
 
 export function BlogArticle({ post }: BlogArticleProps) {
@@ -56,7 +39,6 @@ export function BlogArticle({ post }: BlogArticleProps) {
       <div className="prose">
         <MDXRemote
           source={post.content}
-          components={{ a: ArticleLink }}
           options={{
             mdxOptions: {
               remarkPlugins: [remarkGfm],

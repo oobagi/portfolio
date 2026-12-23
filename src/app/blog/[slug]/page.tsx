@@ -36,5 +36,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = getPost(slug);
 
-  return <BlogArticle post={post} />;
+  return (
+    <main className="page">
+      <BlogArticle post={post} />
+    </main>
+  );
 }

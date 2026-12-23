@@ -10,7 +10,7 @@ My open-source personal portfolio. Built with Next.js, TypeScript, and native CS
 - TypeScript
 - Native CSS (no Tailwind)
 - MDX blog with syntax highlighting
-- GitHub API for project data
+- Working web versions of the projects, built in React and CSS
 - Vercel
 
 ## License

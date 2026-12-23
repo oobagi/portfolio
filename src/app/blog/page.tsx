@@ -10,5 +10,9 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   const posts = getAllPosts();
 
-  return <BlogPostList posts={posts} />;
+  return (
+    <main className="page">
+      <BlogPostList posts={posts} />
+    </main>
+  );
 }

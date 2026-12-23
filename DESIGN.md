@@ -1,95 +1,47 @@
-# Design System
+# Design
 
-> Clean minimalism with Geist Sans. Achromatic palette + blue accent. Narrow column, generous whitespace. The site reads like well-typeset prose.
+The site shows Jaden's products by letting people use them. The page itself stays quiet so the products carry the color.
 
-## Font
+## Idea
 
-**Geist Sans** is the only font. Loaded via `geist/font/sans` as `--font-geist-sans`, mapped to `--font-sans` in the theme.
+The three Mac apps live in the menu bar, so the site has one. It is the navigation, it stays at the top, and its icons open working copies of the apps. The hero is the desktop behind it. Below that, every project is a demo first and a caption second.
 
-## Typography
+## Type
 
-The intro and bio share one size, from 20px on phones to 24px on desktop. Project titles, descriptions, and section labels share a 20px size. Section labels use `--fg-muted`. The default body size is 18px.
+Geist Sans for the page and Geist Mono for code. The Mac apps use the system font, as they do on a Mac.
 
-Icons scale with the adjacent text. Navigation and inline project marks use 1.1em. On Projects, marks use 0.9em and stars and external arrows use 0.85em.
+| Token | Size | Used for |
+|-------|------|----------|
+| `--text-hero` | 34 to 60px | The headline |
+| `--text-title` | 22 to 26px | Intro and project names |
+| `--text-body` | 17px | Everything else |
+| `--text-small` | 14px | Menu bar and window bars |
 
-## Colors
+Running text is weight 500. Letter spacing stays at its default and nothing is set in capitals.
 
-Fully achromatic with one accent color for links.
+## Color
 
-### Light
-
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--bg` | `#ffffff` | Page background |
-| `--bg-secondary` | `#fafafa` | Code blocks, secondary surfaces |
-| `--fg` | `#0a0a0a` | Primary text |
-| `--fg-muted` | `#737373` | Secondary text, labels, meta |
-| `--border` | `#e5e5e5` | Separators, borders |
-| `--accent` | `#2563eb` | Links, focus rings |
-| `--mark-bg` | `#f5f5f5` | Inline code background |
-
-### Dark
-
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--bg` | `#0a0a0a` | Page background |
-| `--bg-secondary` | `#141414` | Code blocks, secondary surfaces |
-| `--fg` | `#fafafa` | Primary text |
-| `--fg-muted` | `#a3a3a3` | Secondary text, labels, meta |
-| `--border` | `#262626` | Separators, borders |
-| `--accent` | `#3b82f6` | Links, focus rings |
-| `--mark-bg` | `#1a1a1a` | Inline code background |
+Tokens are in `src/app/globals.css`, and `.dark` on `<html>` remaps them. `--sky` is the only color the site owns: pale blue with birds by day, navy with stars at night. Any other color comes from a product.
 
 ## Layout
 
-| Property | Value |
-|----------|-------|
-| Reading column | Up to 912px |
-| Featured gallery | Up to 1400px on desktop and 912px on tablets |
-| Site padding | 26–48px top and bottom, 20–52px sides |
-| Section gap | 40–64px |
+- Up to 1360px wide. Projects take a full row (websites) or half a row (everything else).
+- Below 1024px everything stacks, and the hero's app list becomes a row of tabs above the panel.
+- Demos sit in a rounded stage, and websites in a plain window with their address on it. Captions have no box.
 
-## Components
+## Demos
 
-### Tagline Nav
-Flowing prose paragraph: avatar + name link + description + icon/link pairs for projects, thoughts, resume. Icons and labels are wrapped in `nowrap` spans to prevent splitting across lines.
+- Sizes, colors, wording and behavior come from the product's source.
+- Nothing moves until it is touched, apart from readings that change in the real app.
+- Pressing a website swaps its capture for the real site, at the same size, so nothing shifts.
+- Panels hang from their own icon. Escape or a click elsewhere closes one opened from the menu bar.
 
-### Footer
-Centered: theme toggle, GitHub + Email links, last commit hash link.
+## Blog
 
-### Home Page
-Short paragraphs use the tagline style. Project links include icons and show screenshots on hover or keyboard focus.
-
-### Projects Page
-The four featured projects share a wide row on desktop, wrap to two per row on tablets and stack on phones. Each caption sits below its screenshot. Side projects use a compact index. Dotted lines connect names to descriptions on desktop. On phones the descriptions sit under the names. Only positive GitHub star counts appear. Cursor previews stay off this page.
-
-### Blog
-Post list with empty state text. Post page: title, date + reading time, `.prose` wrapper for MDX content.
-
-### 404
-The 404 and empty blog share a centered message with a few birds in light mode and ASCII stars in dark mode. The sky scrolls at 8% of the page speed. The pointer only changes brightness. Reduced motion keeps the sky still.
-
-## Prose/Blog Styles
-
-- Links: underlined with `--accent` color, 2px thickness
-- Bold: font-weight 600
-- Code blocks: `--bg-secondary` background, 12px border-radius, 1px border
-- Inline code: `--mark-bg` background, 4px border-radius
-- Blockquotes: 3px left border, `--fg-muted` color, 20px padding-left
-- Tables: full width, `--border` bottom on cells, 2px border on thead
-- Horizontal rules: 1px `--border`, 48px margin
-- Headings (h2): border-bottom separator
-
-## Underlines
-
-All underlines sitewide are 2px thick, including hover states, tagline links, and prose links.
-
-## Dark Mode
-
-`.dark` class on `<html>` + localStorage. Blocking `<script>` in `<head>` prevents FOUC. Semantic CSS variables remap under `.dark`.
+`.prose` styles posts: 720px wide, underlined links, code in `github-dark`. The menu bar links to the blog once a post exists.
 
 ## Accessibility
 
-- All text meets WCAG AA contrast ratios
-- `focus-visible` ring on all interactive elements (2px solid, accent color)
-- Semantic HTML throughout (nav, article, header, footer)
+- Every control has a visible focus ring and works from the keyboard. Dials, faders and the cup are sliders that follow the arrow keys.
+- Status is always written out, never shown by color alone.
+- `prefers-reduced-motion` stops the animation.
