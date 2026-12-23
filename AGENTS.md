@@ -101,7 +101,7 @@ DESIGN.md                   # How the site looks and why
 - Show the product itself, working, not a screenshot of it. Match its real sizes, colors and behavior by reading its source.
 - Use made-up sample data only: no real app lists, client names or customer data.
 - Demos must work with mouse, touch and keyboard, and hold still for `prefers-reduced-motion`.
-- Websites load only after someone presses "Use the live site". Refresh the captures in `public/projects/` when a site changes (2560x1600 desktop, 780x1280 phone).
+- Websites load only after someone presses "Use it live". Refresh the captures in `public/projects/` when a site changes (2560x1600 desktop, 780x1280 phone).
 - Give a Mac app a `url` in `mac/apps.tsx` only once its repository is public.
 
 ### SEO

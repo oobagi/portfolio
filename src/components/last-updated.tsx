@@ -9,7 +9,7 @@ export function LastUpdated() {
       href={`https://github.com/oobagi/portfolio/commit/${hash}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="last-updated text-muted"
+      className="last-updated"
     >
       {short}
     </a>

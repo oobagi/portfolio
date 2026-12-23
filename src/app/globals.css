@@ -559,7 +559,7 @@ ol {
   color: var(--fg);
 }
 
-.site-footer > :last-child {
+.last-updated {
   margin-left: auto;
 }
 

@@ -59,7 +59,7 @@ export function LiveSite({ name, url, poster, posterPhone, height, heightPhone }
       <div className="live-site-bar">
         <span className="live-site-host">{host}</span>
         <button type="button" className="live-site-toggle" onClick={live ? close : () => setLive(true)}>
-          {live ? "Close" : "Use the live site"}
+          {live ? "Close" : "Use it live"}
         </button>
         <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${host} in a new tab`}>
           <ArrowUpRight size={18} aria-hidden="true" />
