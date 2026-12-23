@@ -121,7 +121,7 @@ docs/
 
 - Every tile on the projects page is a working copy in `src/components/apps/`, ported from the product's own source.
 - Night Owl plays the demo calls that are public on callnightowl.com. Keep the timings in `night-owl-calls.ts` matched to the recordings in `public/projects/demos/`.
-- Yap uses the browser's speech recognition and types a sample sentence where there isn't any. Test with a recorded voice, not a live microphone.
+- Yap never uses the microphone. Holding its button types a sample sentence.
 - `src/lib/github.ts` fetches public repos from the GitHub API (`/users/oobagi/repos`).
 - Repos are filtered (no forks), sorted by stars then by last push date, and capped at 6.
 - Projects with images (defined in `PROJECT_IMAGES` map) get a 2-column card layout with a grid-pattern image card.
