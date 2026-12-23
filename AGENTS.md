@@ -37,7 +37,7 @@ src/
       page.tsx              # Blog listing page
       [slug]/page.tsx       # Individual blog post (MDX rendering + syntax highlighting)
     projects/
-      page.tsx              # Projects page — 2-col grid for featured, list for rest
+      page.tsx              # Projects page: even 2-col grid of tiles, then rows for the rest
   components/
     tagline-nav.tsx         # Header — flowing prose tagline with inline nav links + icons
     footer.tsx              # Footer with copyright + GitHub link
@@ -50,6 +50,7 @@ src/
     social-links.tsx        # Reusable social icon links
     theme-provider.tsx      # Blocking <script> to prevent FOUC on theme load
     theme-toggle.tsx        # Dark/light toggle button with localStorage persistence
+    apps/                   # Working web copies of all eight products on the projects page (made-up data only)
     blog/
       blog-article.tsx      # Blog post renderer (MDXRemote + rehype-pretty-code + remark-gfm)
       blog-post-card.tsx    # Card for blog listing (date, reading time, title, description)
@@ -118,6 +119,9 @@ docs/
 
 ### GitHub Projects
 
+- Every tile on the projects page is a working copy in `src/components/apps/`, ported from the product's own source.
+- Night Owl plays the demo calls that are public on callnightowl.com. Keep the timings in `night-owl-calls.ts` matched to the recordings in `public/projects/demos/`.
+- Yap never uses the microphone. Holding its button types a sample sentence.
 - `src/lib/github.ts` fetches public repos from the GitHub API (`/users/oobagi/repos`).
 - Repos are filtered (no forks), sorted by stars then by last push date, and capped at 6.
 - Projects with images (defined in `PROJECT_IMAGES` map) get a 2-column card layout with a grid-pattern image card.

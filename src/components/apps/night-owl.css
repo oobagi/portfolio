@@ -1,0 +1,206 @@
+/* The call player from callnightowl.com. It's light in both themes there too. */
+
+.night-owl {
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  max-width: calc(100% - 24px);
+  height: 412px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(16 44 70 / 32%);
+  color: #18181b;
+  font-family: var(--font-manrope), var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.night-owl-photo {
+  position: relative;
+  flex: none;
+  height: 118px;
+}
+
+.night-owl-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.night-owl-photo span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 9px;
+  border-radius: 14px;
+  background: #18181b;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.night-owl-photo span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.night-owl-calls {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px 0;
+}
+
+.night-owl-calls button {
+  height: 32px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  background: #ececec;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.night-owl-calls button:hover {
+  background: #e2e2e2;
+}
+
+.night-owl-calls button[aria-pressed="true"] {
+  background: #18181b;
+  color: #fff;
+}
+
+.night-owl ol {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 14px, #000 calc(100% - 14px), transparent);
+}
+
+.night-owl li {
+  max-width: 85%;
+  padding: 8px 13px;
+  border-radius: 16px;
+  animation: night-owl-line 320ms ease-out;
+}
+
+@keyframes night-owl-line {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.night-owl li[data-from="caller"] {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+  background: #ececec;
+}
+
+.night-owl li[data-from="agent"] {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  background: #18181b;
+  color: #fff;
+}
+
+.night-owl li[data-from="tool"] {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  color: #66666f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.night-owl li svg {
+  width: 14px;
+  height: 14px;
+  color: #0084ff;
+}
+
+.night-owl-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px 14px;
+}
+
+.night-owl-player button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0084ff;
+  color: #fff;
+}
+
+.night-owl-player button:hover {
+  background: #0074e0;
+}
+
+.night-owl-player svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.night-owl-player > span {
+  color: #66666f;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.night-owl-wave {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  border-radius: 6px;
+}
+
+.night-owl-wave i {
+  width: 3px;
+  border-radius: 2px;
+  background: rgb(24 24 27 / 15%);
+}
+
+.night-owl-wave i[data-played] {
+  background: #0084ff;
+}
+
+.night-owl-wave input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.night-owl-wave:has(input:focus-visible) {
+  outline: 2px solid #0084ff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-owl li {
+    animation: none;
+  }
+}

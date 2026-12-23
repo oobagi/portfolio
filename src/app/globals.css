@@ -21,7 +21,6 @@
   --font-sans: var(--font-geist-sans), -apple-system, system-ui, sans-serif;
 
   --container-content: 912px;
-  --container-gallery: 1400px;
   --site-gutter: clamp(20px, 3.25vw, 52px);
   --section-gap: clamp(40px, 5vw, 64px);
   --body-size: 1.125rem;
@@ -287,9 +286,7 @@ ol {
 .tagline-icon,
 .tagline-avatar,
 .tagline-emblem,
-.project-icon,
-.index-icon,
-.pr-icon {
+.project-icon {
   width: var(--icon-size);
   height: var(--icon-size);
   flex: none;
@@ -330,18 +327,6 @@ ol {
   padding-block: clamp(26px, 4vw, 48px);
   display: flex;
   flex-direction: column;
-}
-
-/* Only the featured screenshots break out of the reading column. */
-.site:has(.projects-page) {
-  max-width: var(--container-gallery);
-}
-
-.site-header,
-.project-index {
-  width: 100%;
-  max-width: var(--container-content);
-  margin-inline: auto;
 }
 
 .site-header {
@@ -476,8 +461,6 @@ img.project-preview {
 /* ------------------------------------------------------------------ */
 
 .projects-page {
-  --icon-size: 0.9em;
-  font-size: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
@@ -492,24 +475,20 @@ img.project-preview {
   white-space: nowrap;
 }
 
-.featured-projects {
+.project-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px clamp(16px, 1.25vw, 24px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
 }
 
-.featured-project {
-  display: block;
-  border-radius: 12px;
-}
-
+/* Every tile is the same size, and fits the tallest working copy. */
 .project-art {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
-  aspect-ratio: 5 / 4;
+  height: 460px;
   border-radius: 12px;
   overflow: hidden;
-  background: var(--bg-secondary);
 }
 
 .project-art-night-owl {
@@ -524,157 +503,105 @@ img.project-preview {
   background: linear-gradient(150deg, #e0e4ff, #a4abdb);
 }
 
-.featured-screenshot {
-  width: 88%;
-  height: auto;
-  border-radius: 7px;
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 6%),
-    0 2px 4px rgb(0 0 0 / 6%),
-    0 12px 26px -8px rgb(22 32 71 / 26%);
+.project-art-mixy {
+  background: linear-gradient(150deg, #c4eee6, #4faea2);
 }
 
-/* Yap already includes the desktop behind its recording controls. */
-.project-art-yap .featured-screenshot {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 0;
-  box-shadow: none;
+.project-art-headroom {
+  background: linear-gradient(150deg, #cfe2fb, #5b8ed4);
 }
 
-.featured-caption {
-  --indent: calc(var(--icon-size) + 0.35em);
-  margin-top: 0.6em;
-  padding-left: var(--indent);
-  line-height: 1.4;
+.project-art-cappuccino {
+  background: linear-gradient(150deg, #f0dfcd, #b98a63);
 }
 
-.featured-caption h2 {
+.project-art-yap {
+  background:
+    radial-gradient(circle at 0 100%, #005681, transparent 70%),
+    radial-gradient(circle at 100% 85%, #5f46a5, transparent 75%),
+    linear-gradient(#070a12, #2b2350);
+}
+
+.project-art-notebook-cli {
+  background: linear-gradient(150deg, #f3ead9, #cfb58d);
+}
+
+.project-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 16px;
+  margin-top: 12px;
+}
+
+.project-caption h2,
+.project-caption a {
   display: flex;
   align-items: center;
 }
 
-.featured-caption .project-icon {
-  margin-inline: calc(-1 * var(--indent)) 0.35em;
-}
-
-.featured-caption .project-arrow {
-  margin-left: 0.2em;
-}
-
-.featured-caption .star-count {
-  margin-left: 0.5em;
-}
-
-.featured-caption p {
-  text-wrap: pretty;
-}
-
-@media (max-width: 1023px) {
-  .featured-projects {
-    width: min(100%, var(--container-content));
-    margin-inline: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 540px) {
-  .featured-projects {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .project-art {
-    aspect-ratio: 1.4;
-  }
-}
-
-.project-index h2 {
-  color: var(--fg-muted);
-  margin-bottom: 0.75em;
-}
-
-.project-index .list-item {
-  display: flex;
-  gap: 0.55em;
-  align-items: center;
-  padding-block: 0.58em;
-}
-
-.index-icon {
-  object-fit: contain;
-  border-radius: 22%;
-}
-
-svg.index-icon {
-  color: var(--fg-muted);
-}
-
-.index-name {
+.project-name {
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
-.index-leader {
-  flex: 1;
-  min-width: 1em;
-  background: radial-gradient(circle, var(--fg-muted) 0.8px, transparent 1px) left center / 8px 100%;
-  opacity: 0.5;
-  height: 0.5em;
-  margin-inline: 0.15em;
-}
-
-.index-detail,
-.list-item .project-arrow,
-.featured-caption .project-arrow {
+.project-arrow {
   color: var(--fg-muted);
+  margin-left: 0.25em;
 }
 
-.featured-project:hover .featured-name,
-.project-index a:hover .index-name,
+.projects-page .star-count {
+  margin-left: 0.6em;
+}
+
+.project-list h2 {
+  color: var(--fg-muted);
+  margin-bottom: 0.4em;
+}
+
+.project-list .list-item {
+  display: flex;
+  align-items: center;
+  padding-block: 0.7em;
+  border-top: 1px solid var(--border);
+}
+
+.project-detail {
+  margin-left: auto;
+  padding-left: 16px;
+  color: var(--fg-muted);
+  text-align: right;
+}
+
+.project-caption a:hover .project-name,
+.list-item:hover .project-name,
 .list-item:hover .list-item-title {
   text-decoration: underline;
   text-underline-offset: 0.15em;
   text-decoration-thickness: 2px;
 }
 
-.contributions .index-detail {
-  margin-left: auto;
-  text-align: right;
-}
-
-.contributions .index-name {
-  flex-shrink: 0;
+@media (max-width: 860px) {
+  .project-caption {
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 760px) {
-  .project-index .list-item {
-    display: grid;
-    grid-template-columns: var(--icon-size) minmax(0, auto) 1fr 0.85em;
-    gap: 0 0.35em;
-    align-items: start;
-    padding-block: 0.8em;
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
   }
 
-  .project-index .index-icon,
-  .project-index .pr-icon {
-    margin-top: 0.3em;
+  .project-list .list-item {
+    flex-wrap: wrap;
   }
 
-  .index-leader {
-    display: none;
-  }
-
-  .index-detail,
-  .contributions .index-detail {
-    grid-column: 2 / -1;
+  .project-detail {
+    width: 100%;
+    margin: 0;
+    padding: 0;
     text-align: left;
-    margin-left: 0;
-  }
-
-  .list-item .project-arrow {
-    margin-top: 0.325em;
-    grid-column: 4;
-    grid-row: 1;
   }
 }
 
@@ -698,22 +625,6 @@ svg.index-icon {
   gap: 0.25em;
   color: var(--fg-muted);
   flex-shrink: 0;
-}
-
-/* ------------------------------------------------------------------ */
-/* PR state icons                                                     */
-/* ------------------------------------------------------------------ */
-
-.pr-icon-merged {
-  color: #a855f7;
-}
-
-.pr-icon-open {
-  color: #22c55e;
-}
-
-.pr-icon-closed {
-  color: #ef4444;
 }
 
 /* ------------------------------------------------------------------ */

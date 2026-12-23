@@ -1,0 +1,213 @@
+/* Notebook's editor in a terminal window. The kinds of blocks, markers and
+   themes come from its Go source. */
+
+.notebook {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 404px;
+  max-width: calc(100% - 24px);
+  height: 420px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #16191c;
+  box-shadow:
+    0 0 0 0.5px rgb(255 255 255 / 22%),
+    0 16px 40px rgb(50 32 10 / 42%);
+  color: #dcdfe2;
+  font: 500 14px/1.6 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.notebook-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px 10px;
+  font-weight: 700;
+}
+
+.notebook-title span {
+  display: flex;
+  gap: 8px;
+}
+
+.notebook-title i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.notebook-title i:nth-child(2) { background: #febc2e; }
+.notebook-title i:nth-child(3) { background: #28c840; }
+
+.notebook-page {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.notebook-block {
+  display: flex;
+  padding-right: 14px;
+}
+
+.notebook-gutter {
+  flex: none;
+  width: 38px;
+  margin-right: 12px;
+  padding-right: 9px;
+  border-right: 1px solid var(--nb-border);
+  color: var(--nb-muted);
+  text-align: right;
+}
+
+.notebook-block[data-active] .notebook-gutter {
+  color: var(--nb-accent);
+}
+
+.notebook-marker {
+  flex: none;
+  align-self: flex-start;
+  min-width: 3ch;
+  margin-right: 1ch;
+  color: var(--nb-muted);
+  text-align: center;
+  white-space: pre;
+}
+
+.notebook-marker[aria-checked="true"] {
+  color: var(--nb-accent);
+}
+
+button.notebook-marker:hover {
+  color: #fff;
+}
+
+.notebook-block[data-type="qt"] .notebook-marker {
+  min-width: 0;
+}
+
+.notebook-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.notebook-text > * {
+  grid-area: 1 / 1;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.notebook-text > span {
+  visibility: hidden;
+}
+
+.notebook-text textarea {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  color: inherit;
+  caret-color: var(--nb-accent);
+}
+
+.notebook-text[data-done] {
+  color: var(--nb-muted);
+}
+
+.notebook-block[data-type="h1"] .notebook-text { font-weight: 700; color: var(--nb-accent); }
+.notebook-block[data-type="h2"] .notebook-text { font-weight: 700; }
+.notebook-block[data-type="h3"] .notebook-text { color: #9ba1a7; }
+
+.notebook-block[data-type="cd"] .notebook-text {
+  margin-block: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--nb-border);
+  border-radius: 6px;
+}
+
+.notebook-rule {
+  flex: 1;
+  overflow: hidden;
+  color: var(--nb-border);
+  white-space: nowrap;
+}
+
+.notebook-menu {
+  position: absolute;
+  inset: auto 0 40px;
+  padding: 8px 14px 6px;
+  border-top: 1px solid var(--nb-border);
+  background: #16191c;
+}
+
+.notebook-menu > p span,
+.notebook-menu > div > span,
+.notebook-menu [role="option"] span {
+  color: var(--nb-muted);
+}
+
+.notebook-menu > div {
+  position: relative;
+  max-height: 156px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.notebook-menu [role="option"] {
+  height: 26px;
+  line-height: 26px;
+  cursor: pointer;
+}
+
+.notebook-menu [role="option"] span {
+  display: inline-block;
+  width: 4ch;
+  margin-right: 1ch;
+  text-align: right;
+}
+
+.notebook-menu [role="option"]:hover {
+  background: rgb(255 255 255 / 7%);
+}
+
+.notebook-menu [aria-selected="true"],
+.notebook-menu [aria-selected="true"] span {
+  color: var(--nb-accent);
+  font-weight: 700;
+}
+
+.notebook-status {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-inline: 14px 6px;
+  color: var(--nb-muted);
+}
+
+.notebook-status span {
+  flex: 1;
+}
+
+.notebook-status button {
+  height: 32px;
+  padding-inline: 8px;
+}
+
+.notebook-status button:hover {
+  color: #fff;
+}
+
+@media (pointer: coarse) {
+  /* Smaller text makes phones zoom in when it's focused. */
+  .notebook {
+    font-size: 16px;
+  }
+}

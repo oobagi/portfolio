@@ -1,4 +1,3 @@
-// Keys match GitHub repository names when there's a public repo.
 export const featuredProjects = {
   "night-owl": {
     name: "Night Owl",
@@ -31,6 +30,25 @@ export const featuredProjects = {
   },
 };
 
+export const macApps = {
+  mixy: {
+    name: "Mixy",
+    url: "https://github.com/oobagi/mixy-macos",
+    category: "Volume for each Mac app",
+  },
+  headroom: {
+    name: "Headroom",
+    url: "https://github.com/oobagi/headroom-macos",
+    category: "Mac memory monitor",
+  },
+  cappuccino: {
+    name: "Cappuccino",
+    url: "https://github.com/oobagi/cappuccino-macos",
+    category: "Keeps your Mac awake",
+  },
+};
+
+// Keys match the GitHub repository names.
 export const sideProjects = {
   "notebook-cli": {
     name: "Notebook CLI",

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import {
-  AppWindow,
-  ArrowUpRight,
-  Camera,
-  MessageCircle,
-  type LucideIcon,
-} from "lucide-react";
+import { Bree_Serif, Manrope } from "next/font/google";
+import { ArrowUpRight } from "lucide-react";
 import { getProjectStars } from "@/lib/github";
-import { featuredProjects, sideProjects } from "@/lib/projects";
-import { contributions, PR_ICONS } from "@/lib/contributions";
+import { featuredProjects, macApps, sideProjects } from "@/lib/projects";
+import { contributions } from "@/lib/contributions";
+import { CalliePanel } from "@/components/apps/callie";
+import { CappuccinoPanel } from "@/components/apps/cappuccino";
+import { CottonwoodPanel } from "@/components/apps/cottonwood";
+import { HeadroomPanel } from "@/components/apps/headroom";
+import { MixyPanel } from "@/components/apps/mixy";
+import { NightOwlPanel } from "@/components/apps/night-owl";
+import { NotebookPanel } from "@/components/apps/notebook";
+import { YapPanel } from "@/components/apps/yap";
 import { StarCount } from "@/components/star-count";
 import { ListItem } from "@/components/ui/list-item";
 
@@ -23,10 +25,41 @@ export const metadata: Metadata = {
   },
 };
 
-const icons: Record<string, LucideIcon> = {
-  picturethat: Camera,
-  mark: MessageCircle,
-};
+// Two products use their own typeface inside their tiles.
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  preload: false,
+});
+const bree = Bree_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bree",
+  preload: false,
+});
+
+const { "notebook-cli": notebook, ...otherProjects } = sideProjects;
+
+interface Tile {
+  id: string;
+  name: string;
+  shortName?: string;
+  category: string;
+  url: string;
+  Panel: React.ComponentType;
+}
+
+// Websites and Mac apps alternate, so no row is all one kind.
+const tiles: Tile[] = [
+  { id: "night-owl", ...featuredProjects["night-owl"], Panel: NightOwlPanel },
+  { id: "cappuccino", ...macApps.cappuccino, Panel: CappuccinoPanel },
+  { id: "mixy", ...macApps.mixy, Panel: MixyPanel },
+  { id: "cottonwood", ...featuredProjects.cottonwood, Panel: CottonwoodPanel },
+  { id: "callie-ai", ...featuredProjects["callie-ai"], Panel: CalliePanel },
+  { id: "headroom", ...macApps.headroom, Panel: HeadroomPanel },
+  { id: "yap", ...featuredProjects.yap, Panel: YapPanel },
+  { id: "notebook-cli", ...notebook, Panel: NotebookPanel },
+];
 
 function ProjectArrow() {
   return (
@@ -39,88 +72,64 @@ function ProjectArrow() {
   );
 }
 
+function ProjectTile({ tile, stars }: { tile: Tile; stars: number }) {
+  const { id, shortName, category, url, Panel } = tile;
+  const name = shortName ?? tile.name;
+
+  return (
+    <article>
+      <div className={`project-art project-art-${id}`}>
+        <Panel />
+      </div>
+      <div className="project-caption">
+        <h2>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            <span className="project-name">{name}</span>
+            <ProjectArrow />
+          </a>
+          <StarCount count={stars} />
+        </h2>
+        <p className="text-muted">{category}</p>
+      </div>
+    </article>
+  );
+}
+
 export default async function ProjectsPage() {
   const stars = await getProjectStars();
 
   return (
-    <div className="projects-page">
-      <section className="featured-projects" aria-labelledby="featured-heading">
-        <h1 id="featured-heading" className="visually-hidden">
-          Featured projects
-        </h1>
-        {Object.entries(featuredProjects).map(([id, project]) => (
-          <a
-            key={id}
-            href={project.url}
-            className="featured-project"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className={`project-art project-art-${id}`}>
-              <Image
-                className="featured-screenshot"
-                src={project.image}
-                width={900}
-                height={600}
-                alt=""
-              />
-            </div>
-            <div className="featured-caption">
-              <h2>
-                <Image
-                  className={
-                    id === "cottonwood"
-                      ? "project-icon tree-icon"
-                      : "project-icon"
-                  }
-                  src={project.icon}
-                  width={36}
-                  height={36}
-                  alt=""
-                />
-                <span className="featured-name">
-                  {"shortName" in project ? project.shortName : project.name}
-                </span>
-                <ProjectArrow />
-                <StarCount count={stars.get(id) ?? 0} />
-              </h2>
-              <p className="text-muted">{project.category}</p>
-            </div>
-          </a>
+    <div className={`projects-page ${manrope.variable} ${bree.variable}`}>
+      <h1 className="visually-hidden">Projects</h1>
+      <section className="project-grid" aria-label="Featured projects">
+        {tiles.map((tile) => (
+          <ProjectTile
+            key={tile.id}
+            tile={tile}
+            stars={stars.get(tile.url.split("/").at(-1) ?? "") ?? 0}
+          />
         ))}
       </section>
 
-      <section className="project-index">
+      <section className="project-list">
         <h2>Side projects</h2>
-        {Object.entries(sideProjects).map(([id, project]) => {
-          const { name, category } = project;
-          const url =
-            "url" in project ? project.url : `https://github.com/oobagi/${id}`;
-          const Icon = icons[id] ?? AppWindow;
-          return (
-            <ListItem key={id} href={url} external>
-              {"icon" in project ? (
-                <Image
-                  className="index-icon"
-                  src={project.icon}
-                  width={36}
-                  height={36}
-                  alt=""
-                />
-              ) : (
-                <Icon className="index-icon" aria-hidden="true" />
-              )}
-              <span className="index-name">{name}</span>
-              <StarCount count={stars.get(id) ?? 0} />
-              <span className="index-leader" />
-              <span className="index-detail">{category}</span>
-              <ProjectArrow />
-            </ListItem>
-          );
-        })}
+        {Object.entries(otherProjects).map(([id, project]) => (
+          <ListItem
+            key={id}
+            href={
+              "url" in project ? project.url : `https://github.com/oobagi/${id}`
+            }
+            external
+          >
+            <span className="project-name">{project.name}</span>
+            <ProjectArrow />
+            <StarCount count={stars.get(id) ?? 0} />
+            <span className="project-detail">{project.category}</span>
+          </ListItem>
+        ))}
       </section>
 
-      <section className="project-index contributions">
+      <section className="project-list">
         <h2>
           <a
             className="section-label-link"
@@ -131,17 +140,13 @@ export default async function ProjectsPage() {
             Open source contributions <ProjectArrow />
           </a>
         </h2>
-        {contributions.map((item) => {
-          const { icon: PrIcon, className } = PR_ICONS[item.state];
-          return (
-            <ListItem key={item.url} href={item.url} external>
-              <PrIcon className={className} aria-hidden="true" />
-              <span className="index-name">{item.repo}</span>
-              <span className="index-detail">{item.description}</span>
-              <ProjectArrow />
-            </ListItem>
-          );
-        })}
+        {contributions.map((item) => (
+          <ListItem key={item.url} href={item.url} external>
+            <span className="project-name">{item.repo}</span>
+            <ProjectArrow />
+            <span className="project-detail">{item.description}</span>
+          </ListItem>
+        ))}
       </section>
     </div>
   );
