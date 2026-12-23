@@ -37,7 +37,7 @@ src/
       page.tsx              # Blog listing page
       [slug]/page.tsx       # Individual blog post (MDX rendering + syntax highlighting)
     projects/
-      page.tsx              # Projects page — 2-col grid for featured, list for rest
+      page.tsx              # Projects page: even 2-col grid of tiles, then rows for the rest
   components/
     tagline-nav.tsx         # Header — flowing prose tagline with inline nav links + icons
     footer.tsx              # Footer with copyright + GitHub link

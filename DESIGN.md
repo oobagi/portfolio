@@ -8,9 +8,9 @@
 
 ## Typography
 
-The intro and bio share one size, from 20px on phones to 24px on desktop. Project titles, descriptions, and section labels share a 20px size. Section labels use `--fg-muted`. The default body size is 18px.
+The intro and bio share one size, from 20px on phones to 24px on desktop. Section labels use `--fg-muted`. The default body size is 18px.
 
-Icons scale with the adjacent text. Navigation and inline project marks use 1.1em. On Projects, marks use 0.9em and stars and external arrows use 0.85em.
+Icons scale with the adjacent text. Navigation and inline project marks use 1.1em. Stars and external arrows use 0.85em.
 
 ## Colors
 
@@ -45,7 +45,6 @@ Fully achromatic with one accent color for links.
 | Property | Value |
 |----------|-------|
 | Reading column | Up to 912px |
-| Featured gallery | Up to 1400px on desktop and 912px on tablets |
 | Site padding | 26–48px top and bottom, 20–52px sides |
 | Section gap | 40–64px |
 
@@ -61,9 +60,7 @@ Centered: theme toggle, GitHub + Email links, last commit hash link.
 Short paragraphs use the tagline style. Project links include icons and show screenshots on hover or keyboard focus.
 
 ### Projects Page
-The four featured projects share a wide row on desktop, wrap to two per row on tablets and stack on phones. Each caption sits below its screenshot. Side projects use a compact index. Dotted lines connect names to descriptions on desktop. On phones the descriptions sit under the names. Only positive GitHub star counts appear. Cursor previews stay off this page.
-
-Below them, the three Mac apps sit in a row at their real size and can be used with mouse, touch or keyboard. They stack below 1200px.
+Eight tiles of one size sit in a two-column grid inside the reading column. Websites and Mac apps alternate. Mixy, Headroom and Cappuccino are working copies at their real size and can be used with mouse, touch or keyboard. The name sits on the left under each tile and the description on the right. Side projects and contributions use the same pattern as full-width rows with a thin line between them. On phones the tiles stack and descriptions sit under the names. Only positive GitHub star counts appear. Cursor previews stay off this page.
 
 ### Blog
 Post list with empty state text. Post page: title, date + reading time, `.prose` wrapper for MDX content.
