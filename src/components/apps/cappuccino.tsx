@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { GearIcon, PlayIcon, StopIcon } from "./icons";
 import "./apps.css";
 
@@ -25,114 +25,126 @@ function exactTime(seconds: number) {
 
 const clock = (time: number) => new Date(time).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 
-// How full the cup is for an amount of time. Curved, so 15 minutes is still
-// easy to see next to 8 hours.
-const most = 8 * hour;
-const levelOf = (seconds: number) => Math.sqrt(Math.min(1, Math.max(0, seconds / most)));
+// How full the cup and the bar are. Every choice gets the same width, with
+// "until you stop it" last.
+const marks = [0, ...choices];
+
+function levelOf(seconds: number) {
+  if (seconds === Infinity) return 1;
+  const next = Math.max(1, marks.findIndex((mark) => mark >= seconds));
+  const share = Math.max(0, seconds - marks[next - 1]) / (marks[next] - marks[next - 1]);
+  return (next - 1 + share) / marks.length;
+}
 
 /** The time for a level, in steps of 5 minutes, or 15 above two hours. */
 function timeOf(level: number) {
-  const seconds = Math.min(1, Math.max(0, level)) ** 2 * most;
+  const place = Math.max(0, level * marks.length);
+  if (place > choices.length + 0.4) return Infinity;
+  const index = Math.min(choices.length - 1, Math.floor(place));
+  const seconds = marks[index] + Math.min(1, place - index) * (marks[index + 1] - marks[index]);
   const step = seconds > 2 * hour ? 900 : 300;
-  return Math.max(300, Math.round(seconds / step) * step);
+  return Math.min(8 * hour, Math.max(step, Math.round(seconds / step) * step));
 }
 
-// The cup is drawn 196 by 150, with the glass 118 by 132 at its left.
-const cup = { width: 196, height: 150, left: 27.4, glass: 117.6, floor: 132 };
+const bowl =
+  "M3.92 16H48.08Q50 16 50 18.17C50 35.22 43.28 47 32.72 47H19.28C8.72 47 2 35.22 2 18.17Q2 16 3.92 16Z";
 
-function Drink({ level }: { level: number }) {
-  const height = Math.max(0.05, level) * cup.floor * 0.86;
-  const foam = Math.min(26, 6 + height * 0.2);
-  const milk = Math.max(0, height - foam) * 0.42;
-  const top = cup.floor - height - 6;
-  const swell = Math.min(3, foam * 0.25);
-  // A gentle wave along the top of the foam.
-  const wave = Array.from({ length: 50 }, (_, index) => {
-    const x = index / 49;
-    const y = top + swell - swell * Math.sin(x * 3 * Math.PI + 0.4);
-    return `${(cup.left + x * cup.glass).toFixed(1)} ${y.toFixed(1)}`;
-  }).join("L");
-
+/** The cup from the app's icon. It drains as time runs out, and steams while awake. */
+function Cup({ level, active }: { level: number; active: boolean }) {
   return (
-    <>
-      <path className="cup-foam" d={`M${wave}V${top + foam + 0.5}H${cup.left}Z`} />
-      <rect className="cup-milk" x={cup.left} y={top + foam} width={cup.glass} height={milk + 0.5} />
-      <rect className="cup-coffee" x={cup.left} y={top + foam + milk} width={cup.glass} height={cup.floor - top - foam - milk} />
-    </>
+    <svg className="cup" width="66" height="58" viewBox="0 0 66 58" data-active={active || undefined} aria-hidden="true">
+      <defs>
+        <clipPath id="cup-inside">
+          <path d={bowl} />
+        </clipPath>
+      </defs>
+      <path
+        className="cup-steam"
+        d="M17 11C13 8.2 21 6.8 17 4M26 11C22 7 30 5 26 1M35 11C31 8.2 39 6.8 35 4"
+      />
+      <g clipPath="url(#cup-inside)">
+        <path className="cup-glass" d={bowl} />
+        <g className="cup-drink" style={{ transform: `translateY(${active ? -6 - 21 * level : 0}px)` }}>
+          <rect className="cup-foam" y="47" width="52" height="4.5" />
+          <rect className="cup-coffee" y="51" width="52" height="27" />
+        </g>
+      </g>
+      <path className="cup-line" d="M49.52 21.27C65.84 18.17 62.96 35.84 46.64 35.22M4 55H48" />
+      <path className="cup-line" d={bowl} />
+    </svg>
   );
 }
 
-function Cup({
-  remaining,
+/** Every time in one bar. Click a time, or drag to any time between. */
+function PourBar({
+  level,
   pouring,
   onPour,
   onStart,
 }: {
-  remaining: number | null;
+  level: number;
   pouring: number | null;
   onPour: (seconds: number | null) => void;
   onStart: (seconds: number) => void;
 }) {
   const from = useRef<number | null>(null);
-  const seconds = pouring ?? remaining;
+  const dragged = useRef(false);
 
-  function pour(event: PointerEvent<SVGSVGElement>) {
-    if (from.current === null || (pouring === null && Math.abs(event.clientY - from.current) < 2)) return;
+  function pour(event: PointerEvent<HTMLDivElement>) {
+    if (from.current === null) return;
+    if (!dragged.current) {
+      if (Math.abs(event.clientX - from.current) <= 3) return;
+      dragged.current = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
     const box = event.currentTarget.getBoundingClientRect();
-    onPour(timeOf((0.84 - (event.clientY - box.top) / box.height) / 0.64));
+    onPour(timeOf((event.clientX - box.left) / box.width));
+  }
+
+  function end() {
+    from.current = null;
+    onPour(null);
   }
 
   return (
-    <svg
-      className="cup"
-      width={cup.width}
-      height={cup.height}
-      viewBox={`0 0 ${cup.width} ${cup.height}`}
-      role="slider"
-      tabIndex={0}
-      aria-label="Time left"
-      aria-orientation="vertical"
-      aria-valuemin={0}
-      aria-valuemax={480}
-      aria-valuenow={Math.round(Math.min(most, seconds ?? 0) / 60)}
-      aria-valuetext={seconds === null ? "Off" : seconds === Infinity ? "Until you stop it" : shortTime(seconds)}
+    <div
+      className="pour-bar"
+      role="group"
+      aria-label="Stay awake for"
+      data-pouring={pouring !== null || undefined}
+      style={{ "--level": level } as CSSProperties}
       onPointerDown={(event) => {
-        event.currentTarget.setPointerCapture(event.pointerId);
-        from.current = event.clientY;
+        if (event.button !== 0) return;
+        from.current = event.clientX;
+        dragged.current = false;
       }}
       onPointerMove={pour}
-      onLostPointerCapture={() => {
-        from.current = null;
+      onPointerUp={() => {
         if (pouring !== null) onStart(pouring);
-        onPour(null);
+        end();
       }}
-      onKeyDown={(event) => {
-        const by = { ArrowUp: 900, ArrowRight: 900, ArrowDown: -900, ArrowLeft: -900 }[event.key];
-        if (!by) return;
-        event.preventDefault();
-        const current = remaining === null || remaining === Infinity ? 0 : remaining;
-        onStart(Math.min(most, Math.max(900, Math.round((current + by) / 60) * 60)));
+      onPointerCancel={end}
+      onPointerLeave={() => {
+        if (!dragged.current) from.current = null;
       }}
     >
-      <defs>
-        <clipPath id="cup-inside">
-          <path d="M33.4 14a8 8 0 0 1 8-8h89.6a8 8 0 0 1 8 8v67.65a44.35 44.35 0 0 1-44.35 44.35h-16.9a44.35 44.35 0 0 1-44.35-44.35Z" />
-        </clipPath>
-      </defs>
-      <rect className="cup-saucer" x="7.8" y="142" width="156.8" height="6" rx="3" />
-      <path className="cup-handle" d="M146 24C185.2 20 185.2 84 146 84" />
-      <path className="cup-glass" d={bowl} />
-      <g className="cup-drink" clipPath="url(#cup-inside)" data-active={seconds !== null || undefined}>
-        <Drink level={seconds === null ? 0 : levelOf(seconds)} />
-      </g>
-      <path className="cup-edge" d={bowl} />
-      <rect className="cup-shine" x="42.9" y="21" width="5" height="53" rx="2.5" />
-    </svg>
+      {[...choices, Infinity].map((choice) => (
+        <button
+          key={choice}
+          type="button"
+          aria-label={choice === Infinity ? "Until you stop it" : undefined}
+          onClick={(event) => {
+            // Letting go of a drag over a time isn't a click on it.
+            if (dragged.current && event.detail > 0) return;
+            onStart(choice);
+          }}
+        >
+          {choice === Infinity ? "∞" : shortTime(choice)}
+        </button>
+      ))}
+    </div>
   );
 }
-
-const bowl =
-  "M27.4 8a8 8 0 0 1 8-8h101.6a8 8 0 0 1 8 8v74.6a49.4 49.4 0 0 1-49.4 49.4h-18.8a49.4 49.4 0 0 1-49.4-49.4Z";
 
 export function CappuccinoPanel() {
   /** Seconds to stay awake. Null while off, Infinity with no end. */
@@ -172,19 +184,24 @@ export function CappuccinoPanel() {
   const remaining =
     length === null || endsAt === null ? length : Math.min(length, Math.max(0, (endsAt - now) / 1000));
 
-  let label = length === null ? "Your Mac can sleep" : "Awake";
-  if (pouring !== null) label = `Until ${clock(Date.now() + pouring * 1000)}`;
-  else if (endsAt !== null) label = `Awake until ${clock(endsAt)}`;
-  else if (length === Infinity) label = "Awake until you stop it";
+  const shown = pouring ?? remaining;
+  const level = shown === null ? 0 : levelOf(shown);
+
+  let label = "Until";
+  if (shown === null) label = "Your Mac can sleep";
+  else if (shown === Infinity) label = "Until you stop it";
+  else if (pouring !== null) label = `Until ${clock(Date.now() + pouring * 1000)}`;
+  else if (endsAt !== null) label = `Until ${clock(endsAt)}`;
 
   let title = "Off";
-  if (pouring !== null) title = shortTime(pouring);
-  else if (remaining === Infinity) title = "Awake";
+  if (shown === Infinity) title = "Awake";
+  else if (pouring !== null) title = shortTime(pouring);
   else if (remaining !== null) title = remaining < 600 ? exactTime(remaining) : shortTime(remaining);
 
   return (
     <div className="mac-panel cappuccino">
       <div className="cappuccino-header">
+        <Cup level={level} active={shown !== null} />
         <div className="mac-heading">
           <span>{label}</span>
           <strong>{title}</strong>
@@ -199,17 +216,7 @@ export function CappuccinoPanel() {
         </button>
         <GearIcon className="mac-gear" />
       </div>
-      <Cup remaining={remaining} pouring={pouring} onPour={setPouring} onStart={start} />
-      <div className="cappuccino-choices" role="group" aria-label="Stay awake for">
-        {choices.map((choice) => (
-          <button key={choice} type="button" onClick={() => start(choice)}>
-            {shortTime(choice)}
-          </button>
-        ))}
-        <button type="button" aria-label="Until you stop it" aria-pressed={length === Infinity} onClick={() => start(Infinity)}>
-          ∞
-        </button>
-      </div>
+      <PourBar level={level} pouring={pouring} onPour={setPouring} onStart={start} />
       <button
         type="button"
         className="mac-switch"

@@ -45,7 +45,7 @@ interface Tile {
   name: string;
   shortName?: string;
   category: string;
-  url?: string;
+  url: string;
   Panel: React.ComponentType;
 }
 
@@ -83,14 +83,10 @@ function ProjectTile({ tile, stars }: { tile: Tile; stars: number }) {
       </div>
       <div className="project-caption">
         <h2>
-          {url ? (
-            <a href={url} target="_blank" rel="noopener noreferrer">
-              <span className="project-name">{name}</span>
-              <ProjectArrow />
-            </a>
-          ) : (
+          <a href={url} target="_blank" rel="noopener noreferrer">
             <span className="project-name">{name}</span>
-          )}
+            <ProjectArrow />
+          </a>
           <StarCount count={stars} />
         </h2>
         <p className="text-muted">{category}</p>
@@ -110,7 +106,7 @@ export default async function ProjectsPage() {
           <ProjectTile
             key={tile.id}
             tile={tile}
-            stars={stars.get(tile.id) ?? 0}
+            stars={stars.get(tile.url.split("/").at(-1) ?? "") ?? 0}
           />
         ))}
       </section>

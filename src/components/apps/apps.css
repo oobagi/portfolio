@@ -58,7 +58,10 @@
 }
 
 .mac-gear {
+  box-sizing: content-box;
   flex: none;
+  padding-left: 9px;
+  border-left: 1px solid rgb(var(--ink) / 12%);
 }
 
 .mac-button {
@@ -367,7 +370,19 @@
 /* Cappuccino */
 
 .cappuccino {
+  --accent: #b87340;
   width: 312px;
+}
+
+/* It's half as tall as the others, so it's shown larger where there's room. */
+.project-art-cappuccino {
+  container-type: inline-size;
+}
+
+@container (min-width: 420px) {
+  .cappuccino {
+    scale: 1.25;
+  }
 }
 
 .cappuccino-header {
@@ -376,59 +391,102 @@
   gap: 8px;
 }
 
+.cappuccino .mac-heading {
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.cappuccino .mac-heading span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .cup {
-  --accent: #b87340;
-  --line: #40332e;
-  display: block;
-  margin: 14px auto;
-  border-radius: 8px;
-  cursor: ns-resize;
-  touch-action: none;
+  --line: #2b2b2b;
+  flex: none;
 }
 
 .dark .cup {
-  --line: #fff;
+  --line: #e6e6e6;
 }
 
-.cup-saucer { fill: var(--line); opacity: 0.22; }
-.cup-handle { fill: none; stroke: var(--line); stroke-width: 9; opacity: 0.3; }
-.cup-glass { fill: var(--line); opacity: 0.08; }
-.cup-edge { fill: none; stroke: var(--line); stroke-width: 2; opacity: 0.35; }
-.cup-shine { fill: #fff; opacity: 0.28; }
-.cup-foam { fill: #faf0e0; }
-.cup-milk { fill: color-mix(in srgb, #fae6cc 38%, var(--accent)); }
-.cup-coffee { fill: color-mix(in srgb, #000 42%, var(--accent)); }
+.cup-line,
+.cup-steam {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-.cup-drink {
+.cup-steam {
+  stroke-width: 2.4;
   opacity: 0;
   transition: opacity 350ms ease;
 }
 
-.cup-drink[data-active] {
-  opacity: 1;
+.cup[data-active] .cup-steam { opacity: 0.45; }
+.cup-glass { fill: var(--line); opacity: 0.1; }
+.cup-foam { fill: color-mix(in srgb, #fff1dc 62%, var(--accent)); }
+.cup-coffee { fill: var(--accent); }
+
+.cup-drink {
+  transition: transform 350ms ease;
 }
 
-.cappuccino-choices {
+.pour-bar {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(8, 1fr);
+  height: 44px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgb(var(--ink) / 7%);
+  touch-action: pan-y;
 }
 
-.cappuccino-choices button {
-  height: 32px;
-  border-radius: 10px;
-  background: rgb(var(--ink) / 7%);
+.pour-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  opacity: 0.75;
+  transform: scaleX(var(--level));
+  transform-origin: left;
+  transition: transform 350ms ease;
+}
+
+.pour-bar[data-pouring]::before {
+  transition: none;
+}
+
+.pour-bar button {
+  position: relative;
   font-size: 13px;
   font-weight: 600;
   text-align: center;
 }
 
-.cappuccino-choices button:hover {
-  background: rgb(var(--ink) / 13%);
+.pour-bar button:focus-visible {
+  border-radius: 12px;
+  outline-offset: -2px;
 }
 
-.cappuccino-choices button[aria-pressed="true"] {
-  background: rgb(184 115 64 / 55%);
+@media (hover: hover) {
+  .pour-bar:not([data-pouring]) button:hover {
+    background: rgb(var(--ink) / 10%);
+  }
+}
+
+@media (max-width: 360px) {
+  .cappuccino .mac-gear {
+    display: none;
+  }
+
+  .pour-bar button {
+    font-size: 11px;
+  }
 }
 
 .mac-switch {
@@ -467,10 +525,6 @@
 }
 
 @media (pointer: coarse) {
-  .cappuccino-choices button {
-    height: 40px;
-  }
-
   .mac-switch {
     min-height: 40px;
     margin-top: 8px;
@@ -478,7 +532,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .headroom-busiest div::before {
+  .headroom-busiest div::before,
+  .pour-bar::before,
+  .cup-drink {
     transition: none;
   }
 }

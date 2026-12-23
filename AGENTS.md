@@ -119,7 +119,7 @@ docs/
 
 ### GitHub Projects
 
-- Every tile on the projects page is a working copy in `src/components/apps/`, ported from the product's own source. Add a `url` in `src/lib/projects.ts` once a Mac app's repository is public.
+- Every tile on the projects page is a working copy in `src/components/apps/`, ported from the product's own source.
 - Night Owl plays the demo calls that are public on callnightowl.com. Keep the timings in `night-owl-calls.ts` matched to the recordings in `public/projects/demos/`.
 - Yap uses the browser's speech recognition and types a sample sentence where there isn't any. Test with a recorded voice, not a live microphone.
 - `src/lib/github.ts` fetches public repos from the GitHub API (`/users/oobagi/repos`).
