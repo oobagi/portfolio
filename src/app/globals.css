@@ -481,7 +481,7 @@ img.project-preview {
   gap: 40px 24px;
 }
 
-/* Every tile is the same size. The app panels need the full height. */
+/* Every tile is the same size, and fits the tallest working copy. */
 .project-art {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -524,29 +524,6 @@ img.project-preview {
 
 .project-art-notebook-cli {
   background: linear-gradient(150deg, #f3ead9, #cfb58d);
-}
-
-.project-screenshot {
-  width: 92%;
-  height: auto;
-  border-radius: 7px;
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 6%),
-    0 2px 4px rgb(0 0 0 / 6%),
-    0 12px 26px -8px rgb(22 32 71 / 26%);
-}
-
-.project-art-yap .project-screenshot {
-  border-radius: 999px;
-  box-shadow: 0 16px 36px -8px rgb(0 0 0 / 50%);
-}
-
-/* The notebook is cut off at the bottom, so it sits on the tile's edge. */
-.project-art-notebook-cli .project-screenshot {
-  width: 100%;
-  align-self: end;
-  border-radius: 0;
-  box-shadow: none;
 }
 
 .project-caption {
@@ -596,7 +573,6 @@ img.project-preview {
   text-align: right;
 }
 
-article:has(> a:hover) .project-name,
 .project-caption a:hover .project-name,
 .list-item:hover .project-name,
 .list-item:hover .list-item-title {
@@ -615,11 +591,6 @@ article:has(> a:hover) .project-name,
   .project-grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 32px;
-  }
-
-  a.project-art {
-    height: auto;
-    aspect-ratio: 5 / 4;
   }
 
   .project-list .list-item {

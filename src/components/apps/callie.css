@@ -1,0 +1,264 @@
+/* Callie's planner at phone size. Colors come from its design tokens. */
+
+.callie {
+  --callie-primary: #34c759;
+  --callie-accent: #1e7b34;
+  --callie-bg: #fffcf7;
+  --callie-surface: #fff;
+  --callie-text: #1a1a1a;
+  --callie-muted: #666;
+  --callie-border: #e2e2e2;
+  --callie-divider: #eeeae4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 348px;
+  max-width: calc(100% - 24px);
+  padding: 12px;
+  border-radius: 24px;
+  background: var(--callie-bg);
+  box-shadow: 0 16px 40px rgb(28 60 34 / 26%);
+  color: var(--callie-text);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.dark .callie {
+  --callie-accent: #34c759;
+  --callie-bg: #121212;
+  --callie-surface: #252525;
+  --callie-text: #f5f5f5;
+  --callie-muted: #b0b0b0;
+  --callie-border: #363636;
+  --callie-divider: #363636;
+}
+
+.callie-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.callie-week button {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 5px 0 6px;
+  border-radius: 12px;
+}
+
+.callie-week button:hover {
+  background: rgb(128 128 128 / 14%);
+}
+
+.callie-week span {
+  color: var(--callie-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.callie-week strong {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.callie-week button[aria-pressed="true"],
+.callie-week button[aria-pressed="true"] span {
+  background: var(--callie-primary);
+  color: #1a1a1a;
+}
+
+.callie-says {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline: 4px 0;
+}
+
+.callie-says p {
+  position: relative;
+  flex: 1;
+  padding: 8px 13px;
+  border: 1px solid var(--callie-border);
+  border-radius: 14px;
+  background: var(--callie-surface);
+}
+
+.callie-says p::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 5px);
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border: solid var(--callie-border);
+  border-width: 0 0 1px 1px;
+  background: var(--callie-surface);
+  transform: rotate(45deg);
+}
+
+.callie ul {
+  overflow: hidden;
+  border: 1px solid var(--callie-border);
+  border-radius: 16px;
+  background: var(--callie-surface);
+}
+
+.callie li + li {
+  border-top: 1px solid var(--callie-divider);
+}
+
+.callie li button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 7px 14px 7px 8px;
+  text-align: left;
+}
+
+.callie li button:hover {
+  background: rgb(128 128 128 / 8%);
+}
+
+.callie li button:focus-visible {
+  outline-offset: -2px;
+  border-radius: 16px;
+}
+
+.callie li i {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: url("/projects/demos/callie-meals.webp") 0 0 / auto 100%;
+  animation: callie-meal 260ms ease-out;
+}
+
+@keyframes callie-meal {
+  from { opacity: 0; transform: scale(0.82); }
+}
+
+.callie li span {
+  flex: 1;
+  font-weight: 600;
+}
+
+.callie li small {
+  display: block;
+  color: var(--callie-accent);
+  font-size: 12px;
+}
+
+.callie li svg {
+  width: 16px;
+  height: 16px;
+  color: var(--callie-muted);
+}
+
+.callie li button:hover svg {
+  color: var(--callie-text);
+}
+
+.callie-nutrition {
+  padding-inline: 4px;
+}
+
+.callie-nutrition p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.callie-nutrition strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.callie-nutrition [data-macro="carbs"] { --macro: #0088ff; }
+.callie-nutrition [data-macro="protein"] { --macro: #ff383c; }
+.callie-nutrition [data-macro="fat"] { --macro: #f0a000; }
+
+.callie-nutrition span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--macro);
+}
+
+.callie-nutrition div {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.callie-nutrition div i {
+  flex-basis: 0;
+  background: var(--macro);
+  transition: flex-grow 300ms ease-out;
+}
+
+.callie form {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding-right: 5px;
+  border: 1px solid var(--callie-border);
+  border-radius: 24px;
+  background: var(--callie-surface);
+}
+
+.callie form:focus-within {
+  border-color: var(--callie-primary);
+}
+
+.callie input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-left: 18px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  /* Smaller text makes phones zoom in when it's focused. */
+  font-size: 16px;
+}
+
+.callie input::placeholder {
+  color: var(--callie-muted);
+  opacity: 1;
+}
+
+.callie form button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--callie-primary);
+  color: #1a1a1a;
+}
+
+.callie form svg {
+  width: 19px;
+  height: 19px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .callie li i {
+    animation: none;
+  }
+
+  .callie-nutrition div i {
+    transition: none;
+  }
+}

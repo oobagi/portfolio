@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Bree_Serif, Manrope } from "next/font/google";
 import { ArrowUpRight } from "lucide-react";
 import { getProjectStars } from "@/lib/github";
 import { featuredProjects, macApps, sideProjects } from "@/lib/projects";
 import { contributions } from "@/lib/contributions";
+import { CalliePanel } from "@/components/apps/callie";
 import { CappuccinoPanel } from "@/components/apps/cappuccino";
+import { CottonwoodPanel } from "@/components/apps/cottonwood";
 import { HeadroomPanel } from "@/components/apps/headroom";
 import { MixyPanel } from "@/components/apps/mixy";
+import { NightOwlPanel } from "@/components/apps/night-owl";
+import { NotebookPanel } from "@/components/apps/notebook";
+import { YapPanel } from "@/components/apps/yap";
 import { StarCount } from "@/components/star-count";
 import { ListItem } from "@/components/ui/list-item";
 
@@ -20,36 +25,40 @@ export const metadata: Metadata = {
   },
 };
 
+// Two products use their own typeface inside their tiles.
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  preload: false,
+});
+const bree = Bree_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bree",
+  preload: false,
+});
+
 const { "notebook-cli": notebook, ...otherProjects } = sideProjects;
 
 interface Tile {
   id: string;
   name: string;
+  shortName?: string;
   category: string;
   url?: string;
-  image?: string;
-  Panel?: React.ComponentType;
-}
-
-function site(id: keyof typeof featuredProjects): Tile {
-  const project = featuredProjects[id];
-  return {
-    id,
-    ...project,
-    name: "shortName" in project ? project.shortName : project.name,
-  };
+  Panel: React.ComponentType;
 }
 
 // Websites and Mac apps alternate, so no row is all one kind.
 const tiles: Tile[] = [
-  site("night-owl"),
+  { id: "night-owl", ...featuredProjects["night-owl"], Panel: NightOwlPanel },
   { id: "cappuccino", ...macApps.cappuccino, Panel: CappuccinoPanel },
   { id: "mixy", ...macApps.mixy, Panel: MixyPanel },
-  site("cottonwood"),
-  site("callie-ai"),
+  { id: "cottonwood", ...featuredProjects.cottonwood, Panel: CottonwoodPanel },
+  { id: "callie-ai", ...featuredProjects["callie-ai"], Panel: CalliePanel },
   { id: "headroom", ...macApps.headroom, Panel: HeadroomPanel },
-  { ...site("yap"), image: "/projects/yap-controls.svg" },
-  { id: "notebook-cli", ...notebook },
+  { id: "yap", ...featuredProjects.yap, Panel: YapPanel },
+  { id: "notebook-cli", ...notebook, Panel: NotebookPanel },
 ];
 
 function ProjectArrow() {
@@ -64,38 +73,18 @@ function ProjectArrow() {
 }
 
 function ProjectTile({ tile, stars }: { tile: Tile; stars: number }) {
-  const { id, name, category, url, image, Panel } = tile;
-  const link = { href: url, target: "_blank", rel: "noopener noreferrer" };
-  const art = image && (
-    <Image
-      className="project-screenshot"
-      src={image}
-      width={900}
-      height={600}
-      alt=""
-    />
-  );
+  const { id, shortName, category, url, Panel } = tile;
+  const name = shortName ?? tile.name;
 
   return (
     <article>
-      {Panel ? (
-        <div className={`project-art project-art-${id}`}>
-          <Panel />
-        </div>
-      ) : (
-        <a
-          {...link}
-          className={`project-art project-art-${id}`}
-          tabIndex={-1}
-          aria-hidden="true"
-        >
-          {art}
-        </a>
-      )}
+      <div className={`project-art project-art-${id}`}>
+        <Panel />
+      </div>
       <div className="project-caption">
         <h2>
           {url ? (
-            <a {...link}>
+            <a href={url} target="_blank" rel="noopener noreferrer">
               <span className="project-name">{name}</span>
               <ProjectArrow />
             </a>
@@ -114,7 +103,7 @@ export default async function ProjectsPage() {
   const stars = await getProjectStars();
 
   return (
-    <div className="projects-page">
+    <div className={`projects-page ${manrope.variable} ${bree.variable}`}>
       <h1 className="visually-hidden">Projects</h1>
       <section className="project-grid" aria-label="Featured projects">
         {tiles.map((tile) => (

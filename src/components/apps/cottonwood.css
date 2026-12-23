@@ -1,0 +1,243 @@
+/* The library's events list above, and the chat its staff add events from. */
+
+.cottonwood {
+  display: grid;
+  gap: 12px;
+  width: 372px;
+  max-width: calc(100% - 24px);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.cottonwood-site {
+  height: 236px;
+  padding-block: 16px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f7f8ff;
+  box-shadow: 0 12px 32px rgb(38 45 100 / 22%);
+  color: #000;
+}
+
+.cottonwood-site h3 {
+  margin-bottom: 12px;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 22px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.cottonwood-site ul {
+  display: flex;
+  gap: 14px;
+  padding: 0 16px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cottonwood-site ul:focus-visible {
+  outline-offset: -2px;
+}
+
+.cottonwood-site li {
+  flex: none;
+  width: 170px;
+}
+
+.cottonwood-site li[data-new] {
+  animation: cottonwood-new 500ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes cottonwood-new {
+  from { width: 0; opacity: 0; transform: scale(0.7); }
+}
+
+.cottonwood-site li div {
+  position: relative;
+  height: 128px;
+  margin-bottom: 9px;
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 #e3e7ff;
+}
+
+.cottonwood-site li:nth-child(even) div {
+  box-shadow: -3px 3px 0 #beedae;
+}
+
+.cottonwood-site img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.cottonwood-site li span {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: #fff;
+  color: #1b2040;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cottonwood-site li strong {
+  display: block;
+  padding-left: 8px;
+  overflow: hidden;
+  font-weight: 700;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cottonwood-site li svg {
+  display: inline;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+
+.cottonwood-chat {
+  --chat-bg: #fff;
+  --chat-text: #0d0d0d;
+  --chat-soft: #f4f4f4;
+  --chat-muted: #6b6b6b;
+  display: flex;
+  flex-direction: column;
+  height: 164px;
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--chat-bg);
+  box-shadow: 0 12px 32px rgb(38 45 100 / 22%);
+  color: var(--chat-text);
+}
+
+.dark .cottonwood-chat {
+  --chat-bg: #212121;
+  --chat-text: #ececec;
+  --chat-soft: #303030;
+  --chat-muted: #afafaf;
+}
+
+.cottonwood-thread {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 0 4px;
+}
+
+.cottonwood-thread > * {
+  animation: cottonwood-line 260ms ease-out;
+}
+
+@keyframes cottonwood-line {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.cottonwood-asked {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 6px 13px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--chat-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cottonwood-draft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cottonwood-draft p {
+  flex: 1;
+  min-width: 0;
+  color: var(--chat-muted);
+  font-size: 14px;
+}
+
+.cottonwood-draft strong {
+  display: block;
+  overflow: hidden;
+  color: var(--chat-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cottonwood-draft button {
+  height: 38px;
+  padding-inline: 16px;
+  border-radius: 19px;
+  background: #4956a7;
+  color: #fff;
+  font-weight: 600;
+}
+
+.cottonwood-draft button:hover {
+  background: #3c4890;
+}
+
+.cottonwood-chat form {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding-right: 5px;
+  border-radius: 23px;
+  background: var(--chat-soft);
+}
+
+.cottonwood-chat form:focus-within {
+  box-shadow: 0 0 0 2px #4956a7;
+}
+
+.cottonwood-chat input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-left: 16px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  /* Smaller text makes phones zoom in when it's focused. */
+  font-size: 16px;
+}
+
+.cottonwood-chat input::placeholder {
+  color: var(--chat-muted);
+  opacity: 1;
+}
+
+.cottonwood-chat form button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--chat-text);
+  color: var(--chat-bg);
+}
+
+.cottonwood-chat form svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cottonwood-site li[data-new],
+  .cottonwood-thread > * {
+    animation: none;
+  }
+}

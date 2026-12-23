@@ -50,7 +50,7 @@ src/
     social-links.tsx        # Reusable social icon links
     theme-provider.tsx      # Blocking <script> to prevent FOUC on theme load
     theme-toggle.tsx        # Dark/light toggle button with localStorage persistence
-    apps/                   # Working web copies of Mixy, Headroom and Cappuccino (made-up data only)
+    apps/                   # Working web copies of all eight products on the projects page (made-up data only)
     blog/
       blog-article.tsx      # Blog post renderer (MDXRemote + rehype-pretty-code + remark-gfm)
       blog-post-card.tsx    # Card for blog listing (date, reading time, title, description)
@@ -119,7 +119,9 @@ docs/
 
 ### GitHub Projects
 
-- The Mac apps on the projects page are working copies in `src/components/apps/`, ported from their SwiftUI source. Add a `url` in `src/lib/projects.ts` once an app's repository is public.
+- Every tile on the projects page is a working copy in `src/components/apps/`, ported from the product's own source. Add a `url` in `src/lib/projects.ts` once a Mac app's repository is public.
+- Night Owl plays the demo calls that are public on callnightowl.com. Keep the timings in `night-owl-calls.ts` matched to the recordings in `public/projects/demos/`.
+- Yap uses the browser's speech recognition and types a sample sentence where there isn't any. Test with a recorded voice, not a live microphone.
 - `src/lib/github.ts` fetches public repos from the GitHub API (`/users/oobagi/repos`).
 - Repos are filtered (no forks), sorted by stars then by last push date, and capped at 6.
 - Projects with images (defined in `PROJECT_IMAGES` map) get a 2-column card layout with a grid-pattern image card.

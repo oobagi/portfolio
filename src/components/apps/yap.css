@@ -1,0 +1,253 @@
+/* Yap's recording controls, over the desktop colors from its own artwork. The
+   sizes and colors of the controls come from its overlay's SwiftUI source. */
+
+.yap {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #fff;
+}
+
+.yap-text {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 28px 28px 0;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.yap-text span {
+  animation: yap-paste 220ms ease-out;
+}
+
+@keyframes yap-paste {
+  from { opacity: 0; }
+}
+
+.yap-text i {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: #a78bfa;
+  animation: yap-caret 1.1s steps(1) infinite;
+}
+
+@keyframes yap-caret {
+  50% { opacity: 0; }
+}
+
+.yap-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-block: 16px 26px;
+  font-family: -apple-system, BlinkMacSystemFont, var(--font-sans);
+}
+
+/* The glow Yap draws behind the pill while it's listening. */
+.yap-lava {
+  position: absolute;
+  inset: auto 0 -50px;
+  z-index: -1;
+  height: 190px;
+  filter: blur(42px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 800ms ease-in-out;
+}
+
+.yap:is([data-mode="recording"], [data-mode="processing"]) .yap-lava {
+  opacity: 1;
+}
+
+.yap-lava i {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 260px;
+  height: 116px;
+  margin-left: -130px;
+  border-radius: 50%;
+  animation: yap-drift 7s ease-in-out infinite alternate;
+}
+
+.yap-lava i:nth-child(1) { background: rgb(175 82 222 / 50%); --x: 80px; --y: 26px; }
+.yap-lava i:nth-child(2) { background: rgb(0 122 255 / 45%); --x: -92px; --y: 30px; animation-duration: 9s; }
+.yap-lava i:nth-child(3) { background: rgb(50 173 230 / 42%); --x: -68px; --y: -24px; animation-duration: 6s; }
+.yap-lava i:nth-child(4) { background: rgb(88 86 214 / 45%); --x: 86px; --y: -26px; animation-duration: 8s; }
+
+@keyframes yap-drift {
+  from { transform: translate(var(--x), var(--y)); }
+  to { transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y))); }
+}
+
+.yap-prompt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 46px;
+  padding-inline: 18px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 25px;
+  background: rgb(0 0 0 / 60%);
+  font-size: 15px;
+  font-weight: 500;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: opacity 250ms ease-out, transform 250ms ease-out;
+}
+
+.yap-prompt kbd {
+  padding: 4px 11px;
+  border: 1px solid rgb(115 115 115);
+  border-radius: 5px;
+  background: rgb(64 64 64);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 50%);
+  font-family: ui-rounded, -apple-system, BlinkMacSystemFont, var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 120ms ease-out;
+}
+
+.yap-prompt[data-pressed] kbd {
+  transform: translateY(1px) scale(0.92);
+  background: rgb(90 90 90);
+}
+
+.yap[data-hands-free] .yap-prompt {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.yap-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 76px;
+  height: 44px;
+  padding-inline: 6px;
+  border-radius: 22px;
+  background: rgb(0 0 0 / 75%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 30%), 0 4px 16px rgb(0 0 0 / 35%);
+  transform: scale(var(--bounce, 1));
+  transition: min-width 300ms cubic-bezier(0.3, 1.4, 0.5, 1), transform 80ms linear;
+}
+
+.yap[data-hands-free] .yap-pill {
+  min-width: 150px;
+}
+
+.yap[data-mode="processing"] .yap-pill {
+  transform: scale(0.92);
+}
+
+.yap[data-mode="noSpeech"] .yap-pill {
+  animation: yap-shake 500ms ease-out;
+}
+
+@keyframes yap-shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* At rest the pill shrinks to a sliver, with a finger-sized press area. */
+.yap[data-mode="idle"] .yap-pill {
+  min-width: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.yap-pill-idle {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 44px;
+}
+
+.yap-pill-idle::before {
+  content: "";
+  width: 40px;
+  height: 11px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 40%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%);
+  transition: transform 300ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.yap-pill-idle:hover::before {
+  transform: scale(1.3);
+}
+
+.yap-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 54px;
+  height: 28px;
+}
+
+.yap-bars i {
+  width: 3px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: rgb(255 255 255 / 90%);
+  transition: height 90ms ease-out;
+}
+
+.yap[data-mode="processing"] .yap-bars i {
+  height: 5px !important;
+  animation: yap-sweep 1.2s ease-in-out infinite;
+}
+
+@keyframes yap-sweep {
+  0%, 45%, 100% { opacity: 0.35; transform: none; }
+  20% { opacity: 0.95; transform: scaleY(3.4); }
+}
+
+.yap[data-mode="noSpeech"] .yap-bars i,
+.yap-bars[data-paused] i {
+  height: 5px !important;
+  opacity: 0.3;
+}
+
+.yap-pause,
+.yap-stop {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 15%);
+}
+
+.yap-stop {
+  background: rgb(255 59 48 / 88%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yap-lava i,
+  .yap-text i,
+  .yap[data-mode="processing"] .yap-bars i,
+  .yap[data-mode="noSpeech"] .yap-pill {
+    animation: none;
+  }
+}

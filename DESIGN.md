@@ -60,7 +60,7 @@ Centered: theme toggle, GitHub + Email links, last commit hash link.
 Short paragraphs use the tagline style. Project links include icons and show screenshots on hover or keyboard focus.
 
 ### Projects Page
-Eight tiles of one size sit in a two-column grid inside the reading column. Websites and Mac apps alternate. Mixy, Headroom and Cappuccino are working copies at their real size and can be used with mouse, touch or keyboard. The name sits on the left under each tile and the description on the right. Side projects and contributions use the same pattern as full-width rows with a thin line between them. On phones the tiles stack and descriptions sit under the names. Only positive GitHub star counts appear. Cursor previews stay off this page.
+Eight tiles of one size sit in a two-column grid inside the reading column. Websites and Mac apps alternate. Every tile holds a working copy of the product that can be used with mouse, touch or keyboard. Each copy keeps its product's own colors and type. The two ask boxes send their placeholder when they're empty, so nobody has to think of something to type. The name sits on the left under each tile and the description on the right. Side projects and contributions use the same pattern as full-width rows with a thin line between them. On phones the tiles stack and descriptions sit under the names. Only positive GitHub star counts appear. Cursor previews stay off this page.
 
 ### Blog
 Post list with empty state text. Post page: title, date + reading time, `.prose` wrapper for MDX content.
